@@ -1,0 +1,24 @@
+{
+  "name": "classrecord-pro",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ClassRecord Pro - class record, grading and attendance app (HTML app packaged as an Android APK with Capacitor)",
+  "scripts": {
+    "android:init": "cap add android && bash scripts/patch-android.sh && capacitor-assets generate --android && cap sync android",
+    "android:sync": "cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug",
+    "android:release": "cd android && ./gradlew assembleRelease",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

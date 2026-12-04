@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassRecord Pro</title>
+<style>
+/* ============================================================
+   CLASSRECORD PRO — CSS
+   Palette: Navy #0a2a43, Accent #007bff, BG #f5f7fa/#e9edf2
+   Success #28a745, Danger #dc3545
+   ============================================================ */
+:root {
+  --navy:       #0a2a43;
+  --navy-light: #134068;
+  --accent:     #007bff;
+  --accent-dk:  #0056b3;
+  --bg:         #f5f7fa;
+  --bg2:        #e9edf2;
+  --white:      #ffffff;
+  --text:       #1a2332;
+  --text-muted: #6b7c93;
+  --border:     #d0d9e4;
+  --success:    #28a745;
+  --danger:     #dc3545;
+  --warn:       #ffc107;
+  --radius:     8px;
+  --radius-lg:  12px;
+  --shadow:     0 2px 8px rgba(10,42,67,.10);
+  --shadow-md:  0 4px 16px rgba(10,42,67,.14);
+  --sidebar-w:  220px;
+  --font:       'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── LAYOUT ── */
+#app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: var(--sidebar-w);
+  background: var(--navy);
+  display: flex; flex-direction: column;
+  flex-shrink: 0; overflow-y: auto;
+  z-index: 100;
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.logo-mark {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 18px; flex-shrink: 0;
+}
+.logo-text { color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+.logo-sub  { color: rgba(255,255,255,.45); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; }
+
+.sidebar-section { padding: 10px 8px 4px; }
+.sidebar-label {
+  color: rgba(255,255,255,.35); font-size: 10px;
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 6px 8px 2px;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 6px;
+  color: rgba(255,255,255,.75); cursor: pointer;
+  font-size: 13px; font-weight: 500;
+  transition: background .15s, color .15s;
+  user-select: none;
+}
+.sidebar-item:hover { background: rgba(255,255,255,.09); color: #fff; }
+.sidebar-item.active { background: var(--accent); color: #fff; }
+.sidebar-item .icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+.sidebar-item .badge {
+  margin-left: auto; background: rgba(255,255,255,.18);
+  color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 10px;
+}
+.sidebar-divider { height: 1px; background: rgba(255,255,255,.07); margin: 6px 12px; }
+.school-selector {
+  margin: 8px; padding: 6px 10px;
+  background: rgba(255,255,255,.07); border-radius: 6px;
+  color: rgba(255,255,255,.8); font-size: 12px;
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
+}
+.school-selector .school-name { flex: 1; font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.school-selector .chevron { font-size: 10px; opacity: .6; }
+
+/* ── MAIN AREA ── */
+#main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ── TOP BAR ── */
+#topbar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px; height: 52px; flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.topbar-title { font-size: 16px; font-weight: 700; color: var(--navy); flex: 1; }
+.topbar-sub { font-size: 12px; color: var(--text-muted); margin-left: 6px; font-weight: 400; }
+#search-box {
+  padding: 6px 12px 6px 32px; border: 1px solid var(--border);
+  border-radius: 20px; font-size: 13px; background: var(--bg);
+  outline: none; width: 200px; transition: border-color .2s;
+}
+#search-box:focus { border-color: var(--accent); background: #fff; }
+.search-wrap { position: relative; }
+.search-wrap::before { content: '🔍'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 14px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  border: none; transition: all .15s; white-space: nowrap;
+}
+.btn-primary   { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dk); }
+.btn-navy      { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-light); }
+.btn-success   { background: var(--success); color: #fff; }
+.btn-danger    { background: var(--danger); color: #fff; }
+.btn-ghost     { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg2); color: var(--text); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-xs { padding: 2px 8px; font-size: 11px; border-radius: 4px; }
+
+/* ── CONTENT AREA ── */
+#content { flex: 1; overflow-y: auto; padding: 20px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  overflow: hidden;
+}
+.card-header {
+  padding: 14px 18px; border-bottom: 1px solid var(--bg2);
+  display: flex; align-items: center; gap: 10px;
+  background: #fafbfc;
+}
+.card-title { font-size: 14px; font-weight: 700; color: var(--navy); flex: 1; }
+.card-body { padding: 18px; }
+
+/* ── TABS ── */
+.tabs { display: flex; gap: 2px; border-bottom: 2px solid var(--bg2); margin-bottom: 18px; }
+.tab {
+  padding: 8px 16px; font-size: 13px; font-weight: 600;
+  color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all .15s; border-radius: 4px 4px 0 0;
+}
+.tab:hover { color: var(--navy); background: var(--bg2); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(0,123,255,.05); }
+
+.subtabs { display: flex; gap: 2px; margin-bottom: 14px; flex-wrap: wrap; }
+.subtab {
+  padding: 5px 12px; font-size: 12px; font-weight: 600;
+  color: var(--text-muted); cursor: pointer; border-radius: 6px;
+  transition: all .15s; background: var(--bg2);
+}
+.subtab:hover { background: var(--border); color: var(--text); }
+.subtab.active { background: var(--navy); color: #fff; }
+
+/* ── FORMS ── */
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .4px; }
+.form-control {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 13px; font-family: var(--font);
+  background: var(--white); color: var(--text); outline: none;
+  transition: border-color .2s;
+}
+.form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,123,255,.1); }
+.form-row { display: grid; gap: 12px; }
+.form-row-2 { grid-template-columns: 1fr 1fr; }
+.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-row-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  background: var(--navy); color: #fff; padding: 9px 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .4px; text-align: left;
+  position: sticky; top: 0; z-index: 2; white-space: nowrap;
+}
+thead th.center { text-align: center; }
+tbody tr { border-bottom: 1px solid var(--bg2); transition: background .1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(0,123,255,.03); }
+td { padding: 8px 10px; vertical-align: middle; }
+td.center { text-align: center; }
+.editable-cell {
+  cursor: pointer; border-radius: 4px;
+  transition: background .1s;
+  min-width: 40px; text-align: center;
+}
+.editable-cell:hover { background: rgba(0,123,255,.1); }
+.editable-cell input {
+  width: 100%; border: 1px solid var(--accent); border-radius: 4px;
+  padding: 2px 4px; font-size: 13px; text-align: center; outline: none;
+  background: rgba(0,123,255,.05);
+}
+
+/* ── GRADE BADGES ── */
+.badge-pass { background: rgba(40,167,69,.12); color: var(--success); font-weight: 700; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge-fail { background: rgba(220,53,69,.12); color: var(--danger); font-weight: 700; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.grade-num  { font-weight: 800; font-size: 14px; }
+.grade-pass { color: var(--success); }
+.grade-fail { color: var(--danger); }
+
+/* ── STAT CARDS ── */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 700; margin-bottom: 6px; }
+.stat-value { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1; }
+.stat-sub   { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap { background: var(--bg2); border-radius: 10px; height: 8px; overflow: hidden; }
+.progress-bar { height: 100%; border-radius: 10px; background: var(--accent); transition: width .4s; }
+
+/* ── MODALS ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(10,42,67,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; backdrop-filter: blur(2px);
+}
+.modal {
+  background: var(--white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); width: min(560px, 95vw);
+  max-height: 90vh; display: flex; flex-direction: column;
+  animation: modalIn .2s ease;
+}
+@keyframes modalIn { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.modal-title { font-size: 15px; font-weight: 700; color: var(--navy); flex: 1; }
+.modal-close { cursor: pointer; color: var(--text-muted); font-size: 18px; padding: 2px 6px; border-radius: 4px; }
+.modal-close:hover { background: var(--bg2); }
+.modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+.modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ── TOAST ── */
+#toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--navy); color: #fff; padding: 10px 16px;
+  border-radius: var(--radius); box-shadow: var(--shadow-md);
+  font-size: 13px; font-weight: 500; min-width: 220px;
+  display: flex; align-items: center; gap: 8px;
+  animation: slideIn .25s ease; pointer-events: none;
+}
+.toast.success { background: var(--success); }
+.toast.error   { background: var(--danger); }
+@keyframes slideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ── CALENDAR / SCHEDULE ── */
+.schedule-grid {
+  display: grid; grid-template-columns: 60px repeat(7, 1fr);
+  gap: 1px; background: var(--border); border-radius: var(--radius);
+  overflow: hidden; font-size: 12px;
+}
+.sch-header {
+  background: var(--navy); color: #fff; padding: 8px 4px;
+  text-align: center; font-weight: 700; font-size: 11px;
+}
+.sch-time { background: var(--bg2); padding: 4px 6px; text-align: right; color: var(--text-muted); font-size: 11px; font-weight: 600; }
+.sch-cell { background: var(--white); min-height: 28px; position: relative; }
+.sch-block {
+  position: absolute; inset: 1px; border-radius: 4px;
+  padding: 3px 5px; font-size: 10px; font-weight: 600;
+  overflow: hidden; cursor: pointer;
+}
+
+/* ── ATTENDANCE ── */
+.att-btn {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; transition: all .15s;
+  background: var(--bg2); color: var(--text-muted);
+}
+.att-btn.present { background: var(--success); border-color: var(--success); color: #fff; }
+.att-btn.absent  { background: var(--danger);  border-color: var(--danger);  color: #fff; }
+.att-btn.late    { background: var(--warn);     border-color: var(--warn);    color: var(--text); }
+.att-btn.excused { background: var(--accent);   border-color: var(--accent);  color: #fff; }
+
+/* ── PHOTO UPLOAD ── */
+.photo-cell {
+  width: 44px; height: 44px; border-radius: 6px; overflow: hidden;
+  background: var(--bg2); border: 1px solid var(--border);
+  cursor: pointer; position: relative; flex-shrink: 0;
+}
+.photo-cell img { width: 100%; height: 100%; object-fit: cover; }
+.photo-cell .photo-placeholder { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); font-size: 18px; }
+
+/* ── SYLLABUS ── */
+.syllabus-row td { padding: 6px 10px; font-size: 12px; }
+.week-badge { background: var(--bg2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+/* ── CHART AREA ── */
+.chart-wrap { position: relative; }
+canvas { max-width: 100%; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 60px 20px; text-align: center;
+  color: var(--text-muted);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: .5; }
+.empty-state h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.empty-state p { font-size: 13px; max-width: 300px; margin-bottom: 16px; }
+
+/* ── RUBRIC ── */
+.rubric-table td, .rubric-table th { padding: 6px 8px; font-size: 12px; border: 1px solid var(--border); }
+.rubric-table thead th { background: var(--navy-light); color: #fff; }
+
+/* ── INLINE EDITABLE ── */
+[contenteditable] { outline: none; }
+[contenteditable]:focus { background: rgba(0,123,255,.06); border-radius: 3px; }
+
+/* ── PRINT ── */
+@media print {
+  #sidebar, #topbar, .no-print { display: none !important; }
+  #content { padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+  body { background: #fff; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  #sidebar { position: fixed; left: -220px; transition: left .25s; }
+  #sidebar.open { left: 0; width: 220px; }
+  .form-row-3, .form-row-4 { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── MISC UTILS ── */
+.flex      { display: flex; }
+.flex-1    { flex: 1; }
+.gap-8     { gap: 8px; }
+.gap-12    { gap: 12px; }
+.gap-16    { gap: 16px; }
+.mb-8      { margin-bottom: 8px; }
+.mb-12     { margin-bottom: 12px; }
+.mb-16     { margin-bottom: 16px; }
+.mb-20     { margin-bottom: 20px; }
+.mt-8      { margin-top: 8px; }
+.mt-16     { margin-top: 16px; }
+.text-muted { color: var(--text-muted); }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.fw-700    { font-weight: 700; }
+.font-mono { font-family: 'Courier New', monospace; }
+.hidden    { display: none !important; }
+.w-full    { width: 100%; }
+/* ===== v2 ADD-ON: Android (Material) look ===== */
+:root{--sidebar-w:0px}
+html,body{background:#cfd8e3}
+#app{max-width:520px;margin:0 auto;position:relative;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.3)}
+#topbar{background:var(--navy);height:56px;border:0;box-shadow:0 2px 6px rgba(0,0,0,.35);padding:0 8px}
+.topbar-title{color:#fff;font-size:18px}.topbar-sub{color:#9fb6cc}
+#topbar .btn-ghost{color:#fff;border:0;background:transparent;font-size:18px}
+.search-wrap{display:none}
+#content{padding:12px 12px 90px}
+.card{border-radius:16px;border:0;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.btn{border-radius:20px}.btn:active{transform:scale(.96);filter:brightness(.9)}
+#sidebar{position:fixed;left:-270px;top:0;bottom:0;width:260px;transition:left .25s;z-index:200;box-shadow:4px 0 20px rgba(0,0,0,.4)}
+#sidebar.open{left:0}
+#bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:66px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:90;padding-bottom:env(safe-area-inset-bottom,0)}
+#bnav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted);cursor:pointer;gap:2px;font-weight:600}
+#bnav span{font-size:20px;padding:2px 20px;border-radius:14px;transition:background .2s}
+#bnav .on{color:var(--navy)}#bnav .on span{background:#cfe3ff}
+#fab{position:fixed;bottom:82px;right:max(16px,calc(50% - 244px));width:56px;height:56px;border-radius:18px;background:var(--accent);color:#fff;font-size:30px;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:95;display:none;cursor:pointer}
+#fab:active{transform:scale(.93)}
+.modal{border-radius:24px!important;max-width:94vw}
+.mi{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;margin:3px 0 10px;background:#fff}
+textarea.mi{min-height:170px;resize:vertical}
+.ml{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}
+.chip2{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:#fff;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip2.on{background:#cfe3ff;border-color:#9cc3f5;color:var(--navy);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal b{font-size:11px;color:var(--text-muted);padding:4px 0}
+.cd{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;font-size:13px;position:relative}
+.cd.t{border:2px solid var(--accent)}.cd.s{background:var(--navy);color:#fff}
+.cd i{position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--danger)}
+.cd i.c{background:var(--success);left:36%}.cd i.e{left:52%}
+.row2{display:flex;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--bg2)}
+.row2:last-child{border:0}.row2 .tm{width:54px;font-weight:700;color:var(--navy);font-size:13px}
+.row2 .fl{flex:1;min-width:0}.row2 .sm{font-size:12px;color:var(--text-muted)}
+.done{text-decoration:line-through;opacity:.5}
+.ntag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
+.n-lecture{background:#d5f5e3;color:#176b3a}.n-minutes{background:#fde8c8;color:#8a5200}
+
+</style>
+<script src="native-bridge.js"></script>
+</head>
+<body>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">N</div>
+      <div>
+        <div class="logo-text">ClassRecord</div>
+        <div class="logo-sub">Pro</div>
+      </div>
+    </div>
+
+    <!-- School selector -->
+    <div class="school-selector" onclick="openSchoolManager()">
+      <span>🏫</span>
+      <span class="school-name" id="active-school-name">No School</span>
+      <span class="chevron">▾</span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">General</div>
+      <div class="sidebar-item active" onclick="navTo('dashboard')" id="nav-dashboard">
+        <span class="icon">🏠</span> Dashboard
+      </div>
+      <div class="sidebar-item" onclick="navTo('schedule')" id="nav-schedule">
+        <span class="icon">📅</span> Schedule
+      </div>
+      <div class="sidebar-item" onclick="navTo('schools')" id="nav-schools">
+        <span class="icon">🏫</span> Schools & Courses
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Course</div>
+      <div id="course-nav-items">
+        <div class="sidebar-item text-muted" style="font-size:11px;opacity:.5;">Select a course</div>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Data</div>
+      <div class="sidebar-item" onclick="exportJSON()">
+        <span class="icon">💾</span> Backup JSON
+      </div>
+      <div class="sidebar-item" onclick="importJSON()">
+        <span class="icon">📂</span> Import JSON
+      </div>
+      <div class="sidebar-item" onclick="navTo('settings')" id="nav-settings">
+        <span class="icon">⚙️</span> Settings
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div id="main">
+    <!-- TOPBAR -->
+    <div id="topbar">
+      <button class="btn btn-ghost btn-sm no-print" onclick="toggleSidebar()" style="padding:6px 8px;">☰</button>
+      <div class="topbar-title" id="topbar-title">
+        Dashboard <span class="topbar-sub" id="topbar-sub"></span>
+      </div>
+      <div class="search-wrap no-print">
+        <input type="text" id="search-box" placeholder="Search students, courses…" oninput="globalSearch(this.value)">
+      </div>
+      <button class="btn btn-ghost btn-sm no-print" onclick="window.print()" title="Print">🖨️</button>
+    </div>
+
+    <!-- CONTENT VIEWS -->
+    <div id="content">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- MODALS MOUNT POINT -->
+<div id="modal-root"></div>
+
+<!-- HIDDEN FILE INPUT FOR IMPORTS -->
+<input type="file" id="file-import-json" accept=".json" style="display:none" onchange="handleJSONImport(event)">
+<input type="file" id="file-import-photo" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+
+<script>
+// ╔══════════════════════════════════════════════════════════════╗
+// ║               CLASSRECORD PRO — JAVASCRIPT                  ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+// ─── STATE ────────────────────────────────────────────────────
+let APP = {
+  schools: [],
+  activeSchoolId: null,
+  activeCourseId: null,
+  currentView: 'dashboard',
+  currentTab: null,
+  currentSubTab: null
+};
+
+// ─── CONSTANTS ────────────────────────────────────────────────
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DAYS_FULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const HOURS = [];
+for(let h=7;h<=19;h++) HOURS.push(`${h}:00`);
+
+const EQ_GRADES = [
+  {min:97.50,eq:'1.00'},{min:93.50,eq:'1.25'},{min:89.50,eq:'1.50'},
+  {min:85.50,eq:'1.75'},{min:81.50,eq:'2.00'},{min:77.50,eq:'2.25'},
+  {min:73.50,eq:'2.50'},{min:69.50,eq:'2.75'},{min:65.50,eq:'3.00'},
+  {min:0,    eq:'5.00'}
+];
+
+const PASTEL_COLORS = [
+  '#d0e9ff','#d5f5e3','#fde8c8','#fde8f0','#e8d5fb',
+  '#d1faff','#fffbd4','#f5d0d0','#d0f0fb','#e0f0d0'
+];
+
+// ─── PERSISTENCE ──────────────────────────────────────────────
+function saveState() {
+  try { localStorage.setItem('crp_state', JSON.stringify(APP)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem('crp_state');
+    if(s) APP = JSON.parse(s);
+    if(!Array.isArray(APP.schools)) APP.schools = [];
+  } catch(e) {}
+}
+
+// ─── UTILS ────────────────────────────────────────────────────
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function clamp(v,mn,mx) { return Math.max(mn,Math.min(mx,+v||0)); }
+
+function toast(msg, type='') {
+  const c = document.getElementById('toast-container');
+  const d = document.createElement('div');
+  d.className = 'toast' + (type ? ' '+type : '');
+  d.innerHTML = (type==='success'?'✅ ':type==='error'?'❌ ':'ℹ️ ') + esc(msg);
+  c.appendChild(d);
+  setTimeout(()=>d.remove(), 3000);
+}
+
+function confirm_dialog(msg) { return confirm(msg); }
+
+// ─── GRADE MATH ───────────────────────────────────────────────
+function convertScore(score, total) {
+  // ((score/total)*62.5 + 37.5) for 100-item basis, scaled
+  if(!total || isNaN(score)) return 0;
+  return clamp((score/total)*62.5 + 37.5, 0, 100);
+}
+function toEquivalent(pct) {
+  for(const {min, eq} of EQ_GRADES) { if(pct >= min) return eq; }
+  return '5.00';
+}
+function computeFinalGrade(prelim, midterm, finals, indiv, lab, attendance) {
+  // Weights: PE 15%, ME 25%, FE 25%, Indiv 30% (activities), Lab 20%, attendance 5%
+  // But user-configurable — default below:
+  const pe = (prelim||0)*0.15;
+  const me = (midterm||0)*0.25;
+  const fe = (finals||0)*0.25;
+  const ia = (indiv||0)*0.30;
+  const lb = (lab||0)*0.20;
+  const at = (attendance||0)*0.05;
+  return pe+me+fe+ia+lb+at;
+}
+
+// ─── DATA HELPERS ─────────────────────────────────────────────
+function getActiveSchool() { return APP.schools.find(s=>s.id===APP.activeSchoolId)||null; }
+function getActiveCourse() {
+  const sch = getActiveSchool();
+  return sch ? (sch.courses||[]).find(c=>c.id===APP.activeCourseId)||null : null;
+}
+function getCourse(cid) {
+  for(const s of APP.schools) {
+    const c = (s.courses||[]).find(c=>c.id===cid);
+    if(c) return c;
+  }
+  return null;
+}
+
+function newStudent() {
+  return {
+    id: uid(), no: '', name: '', srcode: '', email: '', photo: '',
+    scores: { prelim:[], midterm:[], finals:[], activity:[], lab_ind:[], lab_grp:[], others:[] },
+    attendance: {}, groups: {}
+  };
+}
+
+function getOrInitCourse(c) {
+  if(!c.students) c.students = [];
+  if(!c.attendance_dates) c.attendance_dates = [];
+  if(!c.rubrics) c.rubrics = [];
+  if(!c.syllabus) c.syllabus = [];
+  if(!c.grading) c.grading = { prelim:15, midterm:25, finals:25, activity:30, lab:20, attendance:5 };
+  if(!c.exam_items) c.exam_items = { prelim:80, midterm:80, finals:80 };
+  if(!c.groups) c.groups = [];
+  return c;
+}
+
+// ─── COMPUTED STUDENT GRADE ───────────────────────────────────
+function computeStudentGrade(student, course) {
+  const g = course.grading || { prelim:15, midterm:25, finals:25, activity:30, lab:20, attendance:5 };
+  const ei = course.exam_items || { prelim:80, midterm:80, finals:80 };
+
+  function avg(arr) { if(!arr||!arr.length) return 0; return arr.reduce((a,b)=>a+(+b||0),0)/arr.length; }
+
+  const prelimRaw  = avg(student.scores.prelim);
+  const midtermRaw = avg(student.scores.midterm);
+  const finalsRaw  = avg(student.scores.finals);
+
+  const prelimPct  = convertScore(prelimRaw,  ei.prelim);
+  const midtermPct = convertScore(midtermRaw, ei.midterm);
+  const finalsPct  = convertScore(finalsRaw,  ei.finals);
+
+  const actPct = avg(student.scores.activity.map(s=>+s||0));
+  const labPct = avg([...student.scores.lab_ind,...student.scores.lab_grp].map(s=>+s||0));
+
+  // Attendance rate
+  const dates = course.attendance_dates || [];
+  let present = 0;
+  dates.forEach(d=>{ if(student.attendance[d]==='P') present++; });
+  const attPct = dates.length ? (present/dates.length)*100 : 100;
+
+  const totalPct =
+    prelimPct*(g.prelim/100) +
+    midtermPct*(g.midterm/100) +
+    finalsPct*(g.finals/100) +
+    actPct*(g.activity/100) +
+    labPct*(g.lab/100) +
+    attPct*(g.attendance/100);
+
+  const eq = toEquivalent(totalPct);
+  const passed = eq !== '5.00';
+
+  return { prelimPct, midtermPct, finalsPct, actPct, labPct, attPct, totalPct, eq, passed };
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────
+function navTo(view, tab, subtab) {
+  APP.currentView = view;
+  APP.currentTab = tab || null;
+  APP.currentSubTab = subtab || null;
+  // Update sidebar active
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  const nav = document.getElementById('nav-'+view);
+  if(nav) nav.classList.add('active');
+  renderContent();
+  saveState();
+}
+
+function navToCourse(cid, tab, subtab) {
+  const c = getCourse(cid);
+  if(!c) return;
+  // Set active school
+  for(const s of APP.schools) {
+    if((s.courses||[]).find(x=>x.id===cid)) { APP.activeSchoolId = s.id; break; }
+  }
+  APP.activeCourseId = cid;
+  APP.currentView = 'course';
+  APP.currentTab = tab || 'analytics';
+  APP.currentSubTab = subtab || null;
+  renderSidebar();
+  renderContent();
+  saveState();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ─── SIDEBAR RENDER ───────────────────────────────────────────
+function renderSidebar() {
+  const sch = getActiveSchool();
+  document.getElementById('active-school-name').textContent = sch ? sch.name : 'No School Selected';
+
+  const navEl = document.getElementById('course-nav-items');
+  if(!sch || !sch.courses || !sch.courses.length) {
+    navEl.innerHTML = '<div class="sidebar-item" style="font-size:11px;opacity:.5;cursor:default;">No courses yet</div>';
+    return;
+  }
+  navEl.innerHTML = sch.courses.map(c=>`
+    <div class="sidebar-item${APP.activeCourseId===c.id&&APP.currentView==='course'?' active':''}"
+         onclick="navToCourse('${c.id}')">
+      <span class="icon">📘</span>
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;">${esc(c.code||c.desc||'Course')}</span>
+    </div>
+  `).join('');
+}
+
+// ─── TOPBAR ───────────────────────────────────────────────────
+function setTopbar(title, sub='') {
+  document.getElementById('topbar-title').innerHTML = esc(title) + (sub?` <span class="topbar-sub">${esc(sub)}</span>`:'');
+}
+
+// ─── MAIN CONTENT ROUTER ──────────────────────────────────────
+function renderContent() {
+  const el = document.getElementById('content');
+  renderSidebar();
+  switch(APP.currentView) {
+    case 'dashboard': setTopbar('Dashboard'); el.innerHTML = renderDashboard(); bindDashboard(); break;
+    case 'schedule':  setTopbar('Weekly Schedule'); el.innerHTML = renderSchedule(); break;
+    case 'schools':   setTopbar('Schools & Courses'); el.innerHTML = renderSchools(); bindSchools(); break;
+    case 'course':    renderCourseView(el); break;
+    case 'settings':  setTopbar('Settings'); el.innerHTML = renderSettings(); bindSettings(); break;
+    default: el.innerHTML = '<div class="empty-state"><div class="empty-icon">🏠</div><h3>Welcome</h3></div>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+function renderDashboard() {
+  const allCourses = APP.schools.flatMap(s=>(s.courses||[]).map(c=>({...c,school:s.name})));
+  const totalStudents = allCourses.reduce((a,c)=>a+(c.students||[]).length,0);
+  const totalCourses  = allCourses.length;
+  const totalSchools  = APP.schools.length;
+
+  // Compute pass/fail across all
+  let passed=0, failed=0;
+  allCourses.forEach(c=>{
+    getOrInitCourse(c);
+    (c.students||[]).forEach(st=>{
+      const g = computeStudentGrade(st,c);
+      g.passed ? passed++ : failed++;
+    });
+  });
+
+  // Upcoming schedule
+  const today = new Date(); const dayIdx = (today.getDay()+6)%7; // Mon=0
+  const upcomingHTML = allCourses.filter(c=>c.schedule && c.schedule.day).map(c=>{
+    const dIdx = DAYS.indexOf(c.schedule.day);
+    const diff = (dIdx - dayIdx + 7) % 7;
+    return {...c, diff};
+  }).sort((a,b)=>a.diff-b.diff).slice(0,4).map(c=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:var(--bg);margin-bottom:8px;">
+      <div style="width:36px;height:36px;border-radius:8px;background:${PASTEL_COLORS[APP.schools.findIndex(s=>s.name===c.school)%10]||'#d0e9ff'};display:flex;align-items:center;justify-content:center;font-size:16px;">📘</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:13px;">${esc(c.code)} <span style="color:var(--text-muted);font-weight:400">${esc(c.desc||'')}</span></div>
+        <div style="font-size:11px;color:var(--text-muted)">${esc(c.schedule.day)} ${esc(c.schedule.time||'')} · ${esc(c.schedule.room||'')} · ${esc(c.school)}</div>
+      </div>
+      <button class="btn btn-primary btn-xs" onclick="navToCourse('${c.id}')">Open</button>
+    </div>
+  `).join('') || '<div class="text-muted" style="font-size:13px;padding:8px 0">No scheduled courses yet.</div>';
+
+  return `
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Schools</div>
+      <div class="stat-value">${totalSchools}</div>
+      <div class="stat-sub">Registered institutions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Courses</div>
+      <div class="stat-value">${totalCourses}</div>
+      <div class="stat-sub">Active this term</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Students</div>
+      <div class="stat-value">${totalStudents}</div>
+      <div class="stat-sub">Enrolled total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pass Rate</div>
+      <div class="stat-value grade-pass">${totalStudents?Math.round(passed/totalStudents*100):'—'}%</div>
+      <div class="stat-sub">${passed} passed · ${failed} failed</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+    <div class="card">
+      <div class="card-header"><div class="card-title">📅 Upcoming Classes</div></div>
+      <div class="card-body">${upcomingHTML}</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">📊 Grade Distribution</div></div>
+      <div class="card-body">
+        <canvas id="dash-chart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">📘 All Courses</div>
+      <button class="btn btn-primary btn-sm" onclick="navTo('schools')">Manage</button>
+    </div>
+    <div class="card-body" style="padding:0">
+      ${allCourses.length ? `
+      <table>
+        <thead><tr>
+          <th>Course Code</th><th>Description</th><th>Section</th>
+          <th class="center">Students</th><th class="center">Pass Rate</th>
+          <th>School</th><th></th>
+        </tr></thead>
+        <tbody>
+          ${allCourses.map(c=>{
+            getOrInitCourse(c);
+            const n = (c.students||[]).length;
+            let p=0; (c.students||[]).forEach(st=>{ if(computeStudentGrade(st,c).passed) p++; });
+            const rate = n ? Math.round(p/n*100) : 0;
+            return `<tr>
+              <td><strong>${esc(c.code)}</strong></td>
+              <td>${esc(c.desc)}</td>
+              <td>${esc(c.section)}</td>
+              <td class="center">${n}</td>
+              <td class="center"><span class="${rate>=75?'badge-pass':'badge-fail'}">${n?rate+'%':'—'}</span></td>
+              <td>${esc(c.school)}</td>
+              <td><button class="btn btn-primary btn-xs" onclick="navToCourse('${c.id}')">Open</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>` : '<div class="empty-state"><div class="empty-icon">📘</div><h3>No courses yet</h3><p>Add a school and create courses to get started.</p><button class="btn btn-primary" onclick="navTo(\'schools\')">Add School</button></div>'}
+    </div>
+  </div>`;
+}
+
+function bindDashboard() {
+  const allCourses = APP.schools.flatMap(s=>(s.courses||[]));
+  const eqCounts = {};
+  EQ_GRADES.forEach(g=>eqCounts[g.eq]=0);
+  allCourses.forEach(c=>{
+    getOrInitCourse(c);
+    (c.students||[]).forEach(st=>{
+      const g = computeStudentGrade(st,c);
+      eqCounts[g.eq] = (eqCounts[g.eq]||0)+1;
+    });
+  });
+  const cv = document.getElementById('dash-chart');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const labels = Object.keys(eqCounts);
+  const data   = Object.values(eqCounts);
+  const colors = labels.map(l=>l==='5.00'?'rgba(220,53,69,.7)':'rgba(0,123,255,.7)');
+  drawBarChart(ctx, labels, data, colors, cv);
+}
+
+// Simple canvas bar chart (no external lib)
+function drawBarChart(ctx, labels, data, colors, cv) {
+  const W = cv.offsetWidth || 360, H = cv.offsetHeight || 180;
+  cv.width = W; cv.height = H;
+  ctx.clearRect(0,0,W,H);
+  const max = Math.max(...data,1);
+  const pad = {l:30,r:10,t:10,b:30};
+  const bw = (W-pad.l-pad.r)/labels.length - 4;
+  ctx.font = '10px Segoe UI';
+  ctx.fillStyle = '#6b7c93';
+  // Y gridlines
+  for(let i=0;i<=4;i++) {
+    const y = pad.t + (H-pad.t-pad.b)*(1-i/4);
+    ctx.fillText(Math.round(max*i/4), 2, y+3);
+    ctx.strokeStyle='#e9edf2'; ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+  }
+  labels.forEach((l,i)=>{
+    const x = pad.l + i*(bw+4) + 2;
+    const bh = data[i]/(max||1)*(H-pad.t-pad.b);
+    const y = H-pad.b-bh;
+    ctx.fillStyle = colors[i]||'rgba(0,123,255,.7)';
+    ctx.beginPath(); ctx.roundRect(x,y,bw,bh,4); ctx.fill();
+    ctx.fillStyle='#6b7c93';
+    ctx.fillText(l, x+bw/2-8, H-pad.b+12);
+    if(data[i]>0) { ctx.fillStyle='#1a2332'; ctx.fillText(data[i], x+bw/2-4, y-2); }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  SCHEDULE VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderSchedule() {
+  const allCourses = APP.schools.flatMap(s=>(s.courses||[]).map(c=>({...c,school:s.name})));
+  // Build grid blocks
+  const blocks = {}; // key = day+hour
+  allCourses.forEach((c,ci)=>{
+    if(!c.schedule||!c.schedule.day||!c.schedule.time) return;
+    const di = DAYS.indexOf(c.schedule.day);
+    if(di<0) return;
+    const [h] = c.schedule.time.split(':').map(Number);
+    if(isNaN(h)||h<7||h>19) return;
+    const dur = c.schedule.duration || 1;
+    for(let d=0;d<dur;d++) {
+      const key = `${di}_${h+d}`;
+      if(!blocks[key]) blocks[key]=[];
+      blocks[key].push({...c, ci});
+    }
+  });
+
+  let html = `<div class="card mb-16">
+  <div class="card-header"><div class="card-title">📅 Weekly Class Schedule</div>
+    <button class="btn btn-primary btn-sm" onclick="navTo('schools')">Edit Courses</button>
+  </div>
+  <div class="card-body" style="overflow-x:auto">
+  <div class="schedule-grid">
+    <div class="sch-header"></div>
+    ${DAYS.map(d=>`<div class="sch-header">${d}</div>`).join('')}
+    ${HOURS.map(h=>{
+      const hr = parseInt(h);
+      let row = `<div class="sch-time">${h}</div>`;
+      for(let di=0;di<7;di++) {
+        const key = `${di}_${hr}`;
+        const blks = blocks[key]||[];
+        if(blks.length) {
+          row += `<div class="sch-cell" style="background:${PASTEL_COLORS[blks[0].ci%10]};position:relative;">
+            <div class="sch-block" style="background:${PASTEL_COLORS[blks[0].ci%10]};border-left:3px solid var(--accent);"
+                 onclick="navToCourse('${blks[0].id}')" title="${esc(blks[0].code)} ${esc(blks[0].desc)}">
+              <strong>${esc(blks[0].code)}</strong><br><span style="font-size:9px">${esc(blks[0].schedule.room||'')}</span>
+            </div>
+          </div>`;
+        } else {
+          row += `<div class="sch-cell"></div>`;
+        }
+      }
+      return row;
+    }).join('')}
+  </div></div></div>
+
+  <!-- Syllabus Week View -->
+  <div class="card">
+    <div class="card-header"><div class="card-title">📖 Week-at-a-Glance Topics</div></div>
+    <div class="card-body">
+    ${allCourses.filter(c=>c.syllabus&&c.syllabus.length).map(c=>`
+      <div style="margin-bottom:16px;">
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">${esc(c.code)} — ${esc(c.desc)}</div>
+        <div class="table-wrap">
+        <table class="syllabus-row">
+          <thead><tr>
+            <th>Week</th><th>Chapter</th><th>Topic</th><th>ILO</th><th>Delivery</th><th>Assessment</th>
+          </tr></thead>
+          <tbody>${(c.syllabus||[]).map(row=>`<tr>
+            <td><span class="week-badge">Wk ${esc(row.week)}</span></td>
+            <td>${esc(row.chapter)}</td><td>${esc(row.topic)}</td>
+            <td>${esc(row.ilo)}</td><td>${esc(row.delivery)}</td><td>${esc(row.assessment)}</td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+    `).join('') || '<div class="text-muted" style="font-size:13px">No syllabus data found. Open a course and add topics in the Course Data tab.</div>'}
+    </div>
+  </div>`;
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  SCHOOLS & COURSES
+// ═══════════════════════════════════════════════════════════════
+function renderSchools() {
+  return `
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+    <div style="font-size:18px;font-weight:800;color:var(--navy);">Schools & Courses</div>
+    <button class="btn btn-primary" onclick="openAddSchool()">+ Add School</button>
+  </div>
+  <div id="schools-list">
+    ${APP.schools.length ? APP.schools.map(s=>renderSchoolCard(s)).join('') :
+      '<div class="empty-state"><div class="empty-icon">🏫</div><h3>No schools yet</h3><p>Add your first school to get started.</p><button class="btn btn-primary" onclick="openAddSchool()">Add School</button></div>'}
+  </div>`;
+}
+
+function renderSchoolCard(s) {
+  return `
+  <div class="card mb-16" id="school-${s.id}">
+    <div class="card-header">
+      <div class="card-title">🏫 ${esc(s.name)}</div>
+      <button class="btn btn-ghost btn-sm" onclick="editSchool('${s.id}')">Edit</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteSchool('${s.id}')">Delete</button>
+      <button class="btn btn-primary btn-sm" onclick="addCourse('${s.id}')">+ Course</button>
+    </div>
+    <div class="card-body" style="padding:0">
+      ${(s.courses||[]).length ? `
+      <table>
+        <thead><tr>
+          <th>Code</th><th>Description</th><th>Instructor</th><th>Section</th>
+          <th>Units</th><th>Schedule</th><th class="center">Students</th><th></th>
+        </tr></thead>
+        <tbody>
+        ${(s.courses||[]).map(c=>`<tr>
+          <td><strong>${esc(c.code)}</strong></td>
+          <td>${esc(c.desc)}</td>
+          <td>${esc(c.instructor)}</td>
+          <td>${esc(c.section)}</td>
+          <td class="center">${esc(c.units)}</td>
+          <td>${esc(c.schedule?c.schedule.day+' '+c.schedule.time+' '+c.schedule.room:'—')}</td>
+          <td class="center">${(c.students||[]).length}</td>
+          <td style="white-space:nowrap">
+            <button class="btn btn-primary btn-xs" onclick="navToCourse('${c.id}')">Open</button>
+            <button class="btn btn-ghost btn-xs" onclick="editCourse('${s.id}','${c.id}')">Edit</button>
+            <button class="btn btn-danger btn-xs" onclick="deleteCourse('${s.id}','${c.id}')">Del</button>
+          </td>
+        </tr>`).join('')}
+        </tbody>
+      </table>` :
+      '<div style="padding:16px;color:var(--text-muted);font-size:13px">No courses. Click "+ Course" to add one.</div>'}
+    </div>
+  </div>`;
+}
+
+function bindSchools() {}
+
+function openAddSchool() {
+  showModal('Add School', `
+    <div class="form-group"><label class="form-label">School Name</label>
+      <input id="sch-name" class="form-control" placeholder="e.g. Batangas State University"></div>
+    <div class="form-group"><label class="form-label">Address</label>
+      <input id="sch-addr" class="form-control" placeholder="City, Province"></div>
+  `, ()=>{
+    const name = document.getElementById('sch-name').value.trim();
+    if(!name) { toast('School name required','error'); return false; }
+    APP.schools.push({ id:uid(), name, address: document.getElementById('sch-addr').value.trim(), courses:[] });
+    APP.activeSchoolId = APP.schools[APP.schools.length-1].id;
+    saveState(); renderContent(); toast('School added','success'); return true;
+  });
+}
+
+function editSchool(sid) {
+  const s = APP.schools.find(x=>x.id===sid); if(!s) return;
+  showModal('Edit School', `
+    <div class="form-group"><label class="form-label">School Name</label>
+      <input id="sch-name" class="form-control" value="${esc(s.name)}"></div>
+    <div class="form-group"><label class="form-label">Address</label>
+      <input id="sch-addr" class="form-control" value="${esc(s.address||'')}"></div>
+  `, ()=>{
+    s.name = document.getElementById('sch-name').value.trim()||s.name;
+    s.address = document.getElementById('sch-addr').value.trim();
+    saveState(); renderContent(); toast('School updated','success'); return true;
+  });
+}
+
+function deleteSchool(sid) {
+  if(!confirm_dialog('Delete this school and ALL its courses/student data? This cannot be undone.')) return;
+  APP.schools = APP.schools.filter(s=>s.id!==sid);
+  if(APP.activeSchoolId===sid) { APP.activeSchoolId=APP.schools[0]?.id||null; APP.activeCourseId=null; }
+  saveState(); renderContent(); toast('School deleted');
+}
+
+function courseFormHTML(c={}) {
+  return `
+  <div class="form-row form-row-2">
+    <div class="form-group"><label class="form-label">Subject Code</label>
+      <input id="c-code" class="form-control" value="${esc(c.code||'')}" placeholder="e.g. ELEC 311"></div>
+    <div class="form-group"><label class="form-label">Section</label>
+      <input id="c-sect" class="form-control" value="${esc(c.section||'')}" placeholder="e.g. BSEE-3A"></div>
+  </div>
+  <div class="form-group"><label class="form-label">Description / Subject Title</label>
+    <input id="c-desc" class="form-control" value="${esc(c.desc||'')}" placeholder="e.g. Automatic Control Systems"></div>
+  <div class="form-row form-row-2">
+    <div class="form-group"><label class="form-label">Instructor Name</label>
+      <input id="c-inst" class="form-control" value="${esc(c.instructor||'')}" placeholder="e.g. Engr. J. Molinar, REE"></div>
+    <div class="form-group"><label class="form-label">Units</label>
+      <input id="c-units" class="form-control" type="number" value="${esc(c.units||3)}"></div>
+  </div>
+  <div style="font-weight:700;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 6px;">Schedule</div>
+  <div class="form-row form-row-3">
+    <div class="form-group"><label class="form-label">Day</label>
+      <select id="c-day" class="form-control">
+        ${DAYS.map(d=>`<option value="${d}" ${(c.schedule||{}).day===d?'selected':''}>${d}</option>`).join('')}
+      </select></div>
+    <div class="form-group"><label class="form-label">Time</label>
+      <input id="c-time" class="form-control" value="${esc((c.schedule||{}).time||'')}" placeholder="07:30 AM"></div>
+    <div class="form-group"><label class="form-label">Duration (hrs)</label>
+      <input id="c-dur" class="form-control" type="number" min="1" max="5" value="${(c.schedule||{}).duration||1}"></div>
+  </div>
+  <div class="form-row form-row-2">
+    <div class="form-group"><label class="form-label">Room</label>
+      <input id="c-room" class="form-control" value="${esc((c.schedule||{}).room||'')}" placeholder="Rm 305"></div>
+    <div class="form-group"><label class="form-label">Term/Semester</label>
+      <input id="c-term" class="form-control" value="${esc(c.term||'')}" placeholder="1st Sem AY 2025-26"></div>
+  </div>`;
+}
+
+function getCourseFormData() {
+  return {
+    code: document.getElementById('c-code').value.trim(),
+    desc: document.getElementById('c-desc').value.trim(),
+    section: document.getElementById('c-sect').value.trim(),
+    instructor: document.getElementById('c-inst').value.trim(),
+    units: +document.getElementById('c-units').value||3,
+    term: document.getElementById('c-term').value.trim(),
+    schedule: {
+      day: document.getElementById('c-day').value,
+      time: document.getElementById('c-time').value.trim(),
+      room: document.getElementById('c-room').value.trim(),
+      duration: +document.getElementById('c-dur').value||1
+    }
+  };
+}
+
+function addCourse(sid) {
+  const s = APP.schools.find(x=>x.id===sid); if(!s) return;
+  showModal('Add Course', courseFormHTML(), ()=>{
+    const d = getCourseFormData();
+    if(!d.code) { toast('Subject code required','error'); return false; }
+    const c = { id:uid(), ...d, students:[], syllabus:[], grading:{prelim:15,midterm:25,finals:25,activity:30,lab:20,attendance:5}, exam_items:{prelim:80,midterm:80,finals:80}, attendance_dates:[], groups:[], rubrics:[] };
+    if(!s.courses) s.courses=[];
+    s.courses.push(c);
+    APP.activeSchoolId = sid;
+    APP.activeCourseId = c.id;
+    saveState(); renderContent(); toast('Course added','success'); return true;
+  });
+}
+
+function editCourse(sid, cid) {
+  const s = APP.schools.find(x=>x.id===sid); if(!s) return;
+  const c = (s.courses||[]).find(x=>x.id===cid); if(!c) return;
+  showModal('Edit Course', courseFormHTML(c), ()=>{
+    const d = getCourseFormData();
+    Object.assign(c, d);
+    saveState(); renderContent(); toast('Course updated','success'); return true;
+  });
+}
+
+function deleteCourse(sid, cid) {
+  if(!confirm_dialog('Delete this course and all student data?')) return;
+  const s = APP.schools.find(x=>x.id===sid); if(!s) return;
+  s.courses = (s.courses||[]).filter(c=>c.id!==cid);
+  if(APP.activeCourseId===cid) { APP.activeCourseId = s.courses[0]?.id||null; }
+  saveState(); renderContent(); toast('Course deleted');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  COURSE VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderCourseView(el) {
+  const c = getActiveCourse(); if(!c) { el.innerHTML='<div class="empty-state"><h3>Course not found</h3></div>'; return; }
+  getOrInitCourse(c);
+  setTopbar(c.code, c.desc + ' · ' + c.section);
+
+  const tabs = [
+    {id:'analytics', label:'📊 Analytics'},
+    {id:'classdata',  label:'👥 Class Data'},
+    {id:'coursedata', label:'⚙️ Course Data'},
+    {id:'input',      label:'📝 Data Input'},
+    {id:'attendance', label:'🗓️ Attendance'},
+    {id:'summary',    label:'📋 Grade Summary'},
+  ];
+
+  const activeTab = APP.currentTab || 'analytics';
+  const tabsHTML = `<div class="tabs mb-16">
+    ${tabs.map(t=>`<div class="tab${activeTab===t.id?' active':''}" onclick="APP.currentTab='${t.id}';APP.currentSubTab=null;renderContent()">${t.label}</div>`).join('')}
+  </div>`;
+
+  let body = '';
+  switch(activeTab) {
+    case 'analytics':  body = renderAnalytics(c); break;
+    case 'classdata':  body = renderClassData(c); break;
+    case 'coursedata': body = renderCourseData(c); break;
+    case 'input':      body = renderDataInput(c); break;
+    case 'attendance': body = renderAttendance(c); break;
+    case 'summary':    body = renderGradeSummary(c); break;
+  }
+
+  el.innerHTML = tabsHTML + body;
+  // Bind after render
+  switch(activeTab) {
+    case 'analytics':  bindAnalytics(c); break;
+    case 'classdata':  bindClassData(c); break;
+    case 'coursedata': bindCourseData(c); break;
+    case 'input':      bindDataInput(c); break;
+    case 'attendance': bindAttendance(c); break;
+    case 'summary':    bindGradeSummary(c); break;
+  }
+}
+
+// ─── ANALYTICS ────────────────────────────────────────────────
+function renderAnalytics(c) {
+  const students = c.students||[];
+  let passed=0,failed=0,totalGrade=0;
+  const eqDist={};
+  students.forEach(st=>{
+    const g = computeStudentGrade(st,c);
+    if(g.passed) passed++; else failed++;
+    totalGrade += g.totalPct;
+    eqDist[g.eq]=(eqDist[g.eq]||0)+1;
+  });
+  const avg = students.length ? (totalGrade/students.length).toFixed(1) : 0;
+  // Attendance
+  let totalPresent=0, totalPossible=0;
+  const dates = c.attendance_dates||[];
+  students.forEach(st=>{ dates.forEach(d=>{ totalPossible++; if(st.attendance[d]==='P') totalPresent++; }); });
+  const attRate = totalPossible ? Math.round(totalPresent/totalPossible*100) : 0;
+
+  return `
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Enrolled</div><div class="stat-value">${students.length}</div><div class="stat-sub">Students</div></div>
+    <div class="stat-card"><div class="stat-label">Passed</div><div class="stat-value grade-pass">${passed}</div><div class="stat-sub">${students.length?Math.round(passed/students.length*100):0}%</div></div>
+    <div class="stat-card"><div class="stat-label">Failed</div><div class="stat-value grade-fail">${failed}</div><div class="stat-sub">${students.length?Math.round(failed/students.length*100):0}%</div></div>
+    <div class="stat-card"><div class="stat-label">Class Avg</div><div class="stat-value">${avg}%</div><div class="stat-sub">Computed Grade</div></div>
+    <div class="stat-card"><div class="stat-label">Attendance</div><div class="stat-value">${attRate}%</div><div class="stat-sub">${dates.length} class days</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card"><div class="card-header"><div class="card-title">Grade Distribution</div></div>
+      <div class="card-body"><canvas id="course-dist-chart" height="200"></canvas></div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Component Averages</div></div>
+      <div class="card-body"><canvas id="course-comp-chart" height="200"></canvas></div></div>
+  </div>`;
+}
+
+function bindAnalytics(c) {
+  const students = c.students||[];
+  const eqDist={}; EQ_GRADES.forEach(g=>eqDist[g.eq]=0);
+  const sums={prelim:0,midterm:0,finals:0,activity:0,lab:0};
+  students.forEach(st=>{
+    const g=computeStudentGrade(st,c);
+    eqDist[g.eq]=(eqDist[g.eq]||0)+1;
+    sums.prelim+=g.prelimPct; sums.midterm+=g.midtermPct;
+    sums.finals+=g.finalsPct; sums.activity+=g.actPct; sums.lab+=g.labPct;
+  });
+  const n=students.length||1;
+  const cv1=document.getElementById('course-dist-chart');
+  const cv2=document.getElementById('course-comp-chart');
+  if(cv1){
+    const labels=Object.keys(eqDist), data=Object.values(eqDist);
+    const colors=labels.map(l=>l==='5.00'?'rgba(220,53,69,.7)':'rgba(0,123,255,.7)');
+    drawBarChart(cv1.getContext('2d'),labels,data,colors,cv1);
+  }
+  if(cv2){
+    const labels=['Prelim','Midterm','Finals','Activity','Lab'];
+    const data=[sums.prelim/n,sums.midterm/n,sums.finals/n,sums.activity/n,sums.lab/n].map(v=>+v.toFixed(1));
+    const colors=data.map(v=>v>=75?'rgba(40,167,69,.7)':'rgba(255,193,7,.7)');
+    drawBarChart(cv2.getContext('2d'),labels,data,colors,cv2);
+  }
+}
+
+// ─── CLASS DATA ────────────────────────────────────────────────
+function renderClassData(c) {
+  const subtabs = [{id:'roster',label:'📋 Student Roster'},{id:'profile',label:'👤 Student Profile'}];
+  const st = APP.currentSubTab || 'roster';
+  const subHTML = `<div class="subtabs">${subtabs.map(s=>`<div class="subtab${st===s.id?' active':''}" onclick="APP.currentSubTab='${s.id}';renderContent()">${s.label}</div>`).join('')}</div>`;
+
+  if(st==='profile') return subHTML + renderStudentProfileList(c);
+  return subHTML + renderRoster(c);
+}
+
+function renderRoster(c) {
+  const students = c.students||[];
+  return `
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+    <button class="btn btn-primary" onclick="addStudent('${c.id}')">+ Add Student</button>
+    <button class="btn btn-ghost" onclick="exportClassCSV('${c.id}')">⬇ Export CSV</button>
+    <button class="btn btn-ghost" onclick="importStudentCSV('${c.id}')">⬆ Import CSV</button>
+    <button class="btn btn-ghost" onclick="exportGradesExcel('${c.id}')">📊 Export Grades</button>
+    <input class="form-control" id="roster-search" style="width:200px;margin-left:auto" placeholder="🔍 Search name/SR code" oninput="filterRoster(this.value,'${c.id}')">
+  </div>
+  <div class="table-wrap">
+  <table id="roster-table">
+    <thead><tr>
+      <th style="width:40px">Photo</th>
+      <th style="width:40px">No.</th>
+      <th>Student Name</th>
+      <th>SR Code</th>
+      <th>Email</th>
+      <th></th>
+    </tr></thead>
+    <tbody id="roster-tbody">
+      ${students.length ? students.map(st=>rosterRow(st,c)).join('') :
+        '<tr><td colspan="6"><div class="empty-state" style="padding:30px"><div class="empty-icon">👥</div><h3>No students yet</h3><p>Click "+ Add Student" to enroll.</p></div></td></tr>'}
+    </tbody>
+  </table>
+  </div>`;
+}
+
+function rosterRow(st, c) {
+  const photoHTML = st.photo
+    ? `<div class="photo-cell" onclick="photoClickRoster('${st.id}','${c.id}')"><img src="${st.photo}" alt="photo"></div>`
+    : `<div class="photo-cell" onclick="photoClickRoster('${st.id}','${c.id}')"><div class="photo-placeholder">👤</div></div>`;
+  return `<tr id="rost-row-${st.id}">
+    <td>${photoHTML}</td>
+    <td class="center"><span contenteditable="true" onblur="updateStudentField('${c.id}','${st.id}','no',this.textContent)">${esc(st.no||'')}</span></td>
+    <td><span contenteditable="true" onblur="updateStudentField('${c.id}','${st.id}','name',this.textContent)" style="font-weight:600">${esc(st.name||'')}</span></td>
+    <td><span contenteditable="true" onblur="updateStudentField('${c.id}','${st.id}','srcode',this.textContent)" style="font-family:monospace">${esc(st.srcode||'')}</span></td>
+    <td><span contenteditable="true" onblur="updateStudentField('${c.id}','${st.id}','email',this.textContent)">${esc(st.email||'')}</span></td>
+    <td><button class="btn btn-danger btn-xs" onclick="deleteStudent('${c.id}','${st.id}')">✕</button></td>
+  </tr>`;
+}
+
+function bindClassData(c) {}
+
+function addStudent(cid) {
+  const c = getCourse(cid); if(!c) return;
+  const s = newStudent();
+  s.no = String((c.students||[]).length+1);
+  if(!c.students) c.students=[];
+  c.students.push(s);
+  saveState(); renderContent();
+}
+
+function deleteStudent(cid, sid) {
+  if(!confirm_dialog('Remove this student?')) return;
+  const c = getCourse(cid); if(!c) return;
+  c.students = (c.students||[]).filter(s=>s.id!==sid);
+  saveState(); renderContent();
+}
+
+function updateStudentField(cid, sid, field, value) {
+  const c = getCourse(cid); if(!c) return;
+  const st = (c.students||[]).find(s=>s.id===sid); if(!st) return;
+  st[field] = value.trim();
+  saveState();
+}
+
+function filterRoster(q, cid) {
+  const c = getCourse(cid); if(!c) return;
+  const rows = document.querySelectorAll('#roster-tbody tr[id]');
+  const ql = q.toLowerCase();
+  (c.students||[]).forEach(st=>{
+    const row = document.getElementById('rost-row-'+st.id);
+    if(!row) return;
+    const match = st.name.toLowerCase().includes(ql) || st.srcode.toLowerCase().includes(ql);
+    row.style.display = match?'':'none';
+  });
+}
+
+let _photoStudentId=null, _photoCourseId=null;
+function photoClickRoster(sid, cid) {
+  _photoStudentId=sid; _photoCourseId=cid;
+  document.getElementById('file-import-photo').click();
+}
+function handlePhotoUpload(e) {
+  const file = e.target.files[0]; if(!file||!_photoStudentId) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    const c = getCourse(_photoCourseId); if(!c) return;
+    const st=(c.students||[]).find(s=>s.id===_photoStudentId); if(!st) return;
+    st.photo = ev.target.result;
+    saveState(); renderContent();
+    e.target.value='';
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderStudentProfileList(c) {
+  const students = c.students||[];
+  if(!students.length) return '<div class="empty-state"><div class="empty-icon">👤</div><h3>No students</h3></div>';
+  return `
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+  ${students.map(st=>{
+    const g = computeStudentGrade(st,c);
+    return `<div class="card" style="padding:0">
+      <div style="display:flex;gap:12px;padding:14px">
+        <div style="width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);flex-shrink:0;cursor:pointer" onclick="photoClickRoster('${st.id}','${c.id}')">
+          ${st.photo?`<img src="${st.photo}" style="width:100%;height:100%;object-fit:cover">`:`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:28px;color:var(--text-muted)">👤</div>`}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:14px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.name||'—')}</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:monospace">${esc(st.srcode||'')}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${esc(st.email||'')}</div>
+          <div style="margin-top:6px;display:flex;gap:6px;align-items:center">
+            <span class="grade-num ${g.passed?'grade-pass':'grade-fail'}">${g.eq}</span>
+            <span class="${g.passed?'badge-pass':'badge-fail'}">${g.passed?'PASSED':'FAILED'}</span>
+            <span style="font-size:11px;color:var(--text-muted);margin-left:auto">${g.totalPct.toFixed(1)}%</span>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--bg2);padding:8px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+        ${[['Prelim',g.prelimPct],['Midterm',g.midtermPct],['Finals',g.finalsPct],['Activity',g.actPct],['Lab',g.labPct],['Attend.',g.attPct]].map(([l,v])=>`
+          <div style="text-align:center">
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700">${l}</div>
+            <div style="font-size:13px;font-weight:700;color:${v>=75?'var(--success)':'var(--danger)'}">${v.toFixed(0)}%</div>
+          </div>`).join('')}
+      </div>
+      <div style="padding:8px 14px;border-top:1px solid var(--bg2)">
+        <button class="btn btn-ghost btn-xs w-full" onclick="emailStudent('${st.id}','${c.id}')">✉ Send Email Notice</button>
+      </div>
+    </div>`;
+  }).join('')}
+  </div>`;
+}
+
+// ─── COURSE DATA ───────────────────────────────────────────────
+function renderCourseData(c) {
+  const g = c.grading||{};
+  const ei = c.exam_items||{};
+  const st = APP.currentSubTab||'grading';
+  const subtabs = [{id:'grading',label:'⚖️ Grading %'},{id:'syllabus',label:'📖 Syllabus'},{id:'rubric',label:'📋 Rubrics'}];
+  const subHTML = `<div class="subtabs">${subtabs.map(s=>`<div class="subtab${st===s.id?' active':''}" onclick="APP.currentSubTab='${s.id}';renderContent()">${s.label}</div>`).join('')}</div>`;
+  if(st==='syllabus') return subHTML+renderSyllabusEditor(c);
+  if(st==='rubric')   return subHTML+renderRubricEditor(c);
+  return subHTML+`
+  <div class="card">
+    <div class="card-header"><div class="card-title">Grading Percentages</div><button class="btn btn-primary btn-sm" onclick="saveGrading('${c.id}')">Save</button></div>
+    <div class="card-body">
+      <div class="form-row form-row-3" style="margin-bottom:12px">
+        <div class="form-group"><label class="form-label">Prelim %</label>
+          <input id="g-prelim" class="form-control" type="number" value="${g.prelim||15}" min="0" max="100"></div>
+        <div class="form-group"><label class="form-label">Midterm %</label>
+          <input id="g-midterm" class="form-control" type="number" value="${g.midterm||25}" min="0" max="100"></div>
+        <div class="form-group"><label class="form-label">Finals %</label>
+          <input id="g-finals" class="form-control" type="number" value="${g.finals||25}" min="0" max="100"></div>
+        <div class="form-group"><label class="form-label">Activity/Recitation %</label>
+          <input id="g-activity" class="form-control" type="number" value="${g.activity||30}" min="0" max="100"></div>
+        <div class="form-group"><label class="form-label">Laboratory %</label>
+          <input id="g-lab" class="form-control" type="number" value="${g.lab||20}" min="0" max="100"></div>
+        <div class="form-group"><label class="form-label">Attendance %</label>
+          <input id="g-attendance" class="form-control" type="number" value="${g.attendance||5}" min="0" max="100"></div>
+      </div>
+      <div style="background:var(--bg2);border-radius:8px;padding:10px;font-size:12px;color:var(--text-muted)">
+        <strong>Total:</strong> <span id="g-total">—</span>% (should equal 100%)
+        <button class="btn btn-ghost btn-xs" style="margin-left:8px" onclick="checkGradingTotal()">Check</button>
+      </div>
+      <hr style="margin:16px 0;border-color:var(--bg2)">
+      <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:10px">Exam Item Totals</div>
+      <div class="form-row form-row-3">
+        <div class="form-group"><label class="form-label">Prelim Items</label>
+          <input id="ei-prelim" class="form-control" type="number" value="${ei.prelim||80}"></div>
+        <div class="form-group"><label class="form-label">Midterm Items</label>
+          <input id="ei-midterm" class="form-control" type="number" value="${ei.midterm||80}"></div>
+        <div class="form-group"><label class="form-label">Finals Items</label>
+          <input id="ei-finals" class="form-control" type="number" value="${ei.finals||80}"></div>
+      </div>
+      <hr style="margin:16px 0;border-color:var(--bg2)">
+      <div style="font-size:11px;color:var(--text-muted);background:var(--bg);border-radius:6px;padding:10px;font-family:monospace">
+        Grade Formula: ((score/items)×62.5 + 37.5) → converted to equivalent grade<br>
+        1.00=97.5%+ &nbsp;1.25=93.5-97.49% &nbsp;1.50=89.5-93.49% &nbsp;1.75=85.5-89.49%<br>
+        2.00=81.5-85.49% &nbsp;2.25=77.5-81.49% &nbsp;2.50=73.5-77.49% &nbsp;2.75=69.5-73.49%<br>
+        3.00=65.5-69.49% &nbsp;5.00=below 65.5%
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindCourseData(c) { checkGradingTotal(); }
+
+function checkGradingTotal() {
+  const ids=['g-prelim','g-midterm','g-finals','g-activity','g-lab','g-attendance'];
+  const total = ids.reduce((a,id)=>{ const el=document.getElementById(id); return a+(el?+el.value||0:0); },0);
+  const el = document.getElementById('g-total');
+  if(el) { el.textContent=total; el.style.color=total===100?'var(--success)':'var(--danger)'; }
+}
+
+function saveGrading(cid) {
+  const c = getCourse(cid); if(!c) return;
+  c.grading = {
+    prelim:   +document.getElementById('g-prelim').value||15,
+    midterm:  +document.getElementById('g-midterm').value||25,
+    finals:   +document.getElementById('g-finals').value||25,
+    activity: +document.getElementById('g-activity').value||30,
+    lab:      +document.getElementById('g-lab').value||20,
+    attendance:+document.getElementById('g-attendance').value||5
+  };
+  c.exam_items = {
+    prelim:  +document.getElementById('ei-prelim').value||80,
+    midterm: +document.getElementById('ei-midterm').value||80,
+    finals:  +document.getElementById('ei-finals').value||80
+  };
+  saveState(); toast('Grading settings saved','success');
+}
+
+function renderSyllabusEditor(c) {
+  const rows = c.syllabus||[];
+  return `
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="btn btn-primary" onclick="addSyllabusRow('${c.id}')">+ Add Row</button>
+    <button class="btn btn-ghost" onclick="saveSyllabus('${c.id}')">💾 Save</button>
+  </div>
+  <div class="table-wrap">
+  <table id="syllabus-table">
+    <thead><tr>
+      <th>Week</th><th>Chapter</th><th>Topic</th><th>ILO</th>
+      <th>Student Outcome (SO)</th><th>Delivery Method</th><th>Activity/Assessment</th><th></th>
+    </tr></thead>
+    <tbody id="syllabus-tbody">
+    ${rows.map((r,i)=>syllabusRow(r,i,c.id)).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+function syllabusRow(r,i,cid) {
+  return `<tr id="syl-row-${r.id}">
+    <td><input class="form-control" style="width:50px" value="${esc(r.week||i+1)}" oninput="updateSylRow('${cid}','${r.id}','week',this.value)"></td>
+    <td><input class="form-control" style="width:100px" value="${esc(r.chapter||'')}" oninput="updateSylRow('${cid}','${r.id}','chapter',this.value)"></td>
+    <td><input class="form-control" style="min-width:160px" value="${esc(r.topic||'')}" oninput="updateSylRow('${cid}','${r.id}','topic',this.value)"></td>
+    <td><input class="form-control" style="min-width:120px" value="${esc(r.ilo||'')}" oninput="updateSylRow('${cid}','${r.id}','ilo',this.value)"></td>
+    <td><input class="form-control" style="min-width:100px" value="${esc(r.so||'')}" oninput="updateSylRow('${cid}','${r.id}','so',this.value)"></td>
+    <td><select class="form-control" style="width:120px" onchange="updateSylRow('${cid}','${r.id}','delivery',this.value)">
+      ${['Lecture','Lab','Discussion','Online','Hybrid','Workshop'].map(d=>`<option${r.delivery===d?' selected':''}>${d}</option>`).join('')}
+    </select></td>
+    <td><input class="form-control" style="min-width:140px" value="${esc(r.assessment||'')}" oninput="updateSylRow('${cid}','${r.id}','assessment',this.value)"></td>
+    <td><button class="btn btn-danger btn-xs" onclick="deleteSylRow('${cid}','${r.id}')">✕</button></td>
+  </tr>`;
+}
+
+function addSyllabusRow(cid) {
+  const c=getCourse(cid); if(!c) return;
+  if(!c.syllabus) c.syllabus=[];
+  const next = (c.syllabus.length+1);
+  c.syllabus.push({id:uid(),week:next,chapter:'',topic:'',ilo:'',so:'',delivery:'Lecture',assessment:''});
+  saveState(); renderContent();
+}
+function deleteSylRow(cid,rid) {
+  const c=getCourse(cid); if(!c) return;
+  c.syllabus=(c.syllabus||[]).filter(r=>r.id!==rid);
+  saveState(); renderContent();
+}
+function updateSylRow(cid,rid,field,val) {
+  const c=getCourse(cid); if(!c) return;
+  const r=(c.syllabus||[]).find(x=>x.id===rid); if(!r) return;
+  r[field]=val; saveState();
+}
+function saveSyllabus(cid) { saveState(); toast('Syllabus saved','success'); }
+
+function renderRubricEditor(c) {
+  const rubrics = c.rubrics||[];
+  return `
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="btn btn-primary" onclick="addRubric('${c.id}')">+ Add Rubric</button>
+  </div>
+  ${rubrics.length ? rubrics.map(r=>renderRubric(r,c)).join('') :
+    '<div class="empty-state"><div class="empty-icon">📋</div><h3>No rubrics</h3><p>Add a rubric to define grading criteria for labs and activities.</p></div>'}`;
+}
+
+function renderRubric(r, c) {
+  return `<div class="card mb-12">
+    <div class="card-header">
+      <div class="card-title">${esc(r.name||'Rubric')}</div>
+      <div style="font-size:12px;color:var(--text-muted)">${r.criteria?r.criteria.length:0} criteria · Total: ${r.criteria?r.criteria.reduce((a,x)=>a+(+x.weight||0),0):0}%</div>
+      <button class="btn btn-danger btn-xs" onclick="deleteRubric('${c.id}','${r.id}')">Delete</button>
+    </div>
+    <div class="card-body" style="padding:0">
+      <table class="rubric-table" style="width:100%">
+        <thead><tr><th>Criterion</th><th>Weight%</th><th>4-Excellent</th><th>3-Good</th><th>2-Fair</th><th>1-Poor</th></tr></thead>
+        <tbody>${(r.criteria||[]).map(cr=>`<tr>
+          <td>${esc(cr.name)}</td><td>${esc(cr.weight)}%</td>
+          <td>${esc(cr.d4||'')}</td><td>${esc(cr.d3||'')}</td>
+          <td>${esc(cr.d2||'')}</td><td>${esc(cr.d1||'')}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function addRubric(cid) {
+  const c=getCourse(cid); if(!c) return;
+  showModal('Add Rubric', `
+    <div class="form-group"><label class="form-label">Rubric Name</label>
+      <input id="rub-name" class="form-control" placeholder="e.g. Lab Report Rubric"></div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">Criteria (comma-separated):</div>
+    <div class="form-group"><label class="form-label">Criterion 1</label>
+      <input id="rub-c1" class="form-control" placeholder="Safety (20%)"></div>
+    <div class="form-group"><label class="form-label">Criterion 2</label>
+      <input id="rub-c2" class="form-control" placeholder="Accuracy (30%)"></div>
+    <div class="form-group"><label class="form-label">Criterion 3</label>
+      <input id="rub-c3" class="form-control" placeholder="Completion (50%)"></div>
+  `, ()=>{
+    const name = document.getElementById('rub-name').value.trim();
+    if(!name){ toast('Name required','error'); return false; }
+    const criteria = [1,2,3].map(i=>{
+      const v = document.getElementById(`rub-c${i}`).value.trim();
+      if(!v) return null;
+      const m = v.match(/(.+?)\s*\((\d+)%\)/);
+      return m ? {id:uid(),name:m[1].trim(),weight:+m[2],d4:'Excellent',d3:'Good',d2:'Fair',d1:'Poor'} : {id:uid(),name:v,weight:0,d4:'',d3:'',d2:'',d1:''};
+    }).filter(Boolean);
+    if(!c.rubrics) c.rubrics=[];
+    c.rubrics.push({id:uid(),name,criteria});
+    saveState(); renderContent(); toast('Rubric added','success'); return true;
+  });
+}
+
+function deleteRubric(cid,rid) {
+  const c=getCourse(cid); if(!c) return;
+  c.rubrics=(c.rubrics||[]).filter(r=>r.id!==rid);
+  saveState(); renderContent();
+}
+
+// ─── DATA INPUT ────────────────────────────────────────────────
+function renderDataInput(c) {
+  const st = APP.currentSubTab || 'major';
+  const subtabs = [
+    {id:'major',label:'📝 Major Exams'},
+    {id:'activity',label:'⚡ Class Activity'},
+    {id:'lab_ind',label:'🔬 Lab (Individual)'},
+    {id:'lab_grp',label:'👥 Lab (Group/Peer)'},
+    {id:'others',label:'➕ Others'}
+  ];
+  const subHTML = `<div class="subtabs">${subtabs.map(s=>`<div class="subtab${st===s.id?' active':''}" onclick="APP.currentSubTab='${s.id}';renderContent()">${s.label}</div>`).join('')}</div>`;
+  if(st==='major')    return subHTML+renderMajorInput(c);
+  if(st==='activity') return subHTML+renderActivityInput(c);
+  if(st==='lab_ind')  return subHTML+renderLabIndInput(c);
+  if(st==='lab_grp')  return subHTML+renderLabGrpInput(c);
+  if(st==='others')   return subHTML+renderOthersInput(c);
+  return subHTML;
+}
+
+function bindDataInput(c) {}
+
+function renderScoreTable(c, scoreKey, colLabels, title, hint) {
+  const students = c.students||[];
+  const cols = colLabels.length;
+  return `
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+    <div style="font-size:14px;font-weight:700;color:var(--navy)">${title}</div>
+    <div style="font-size:12px;color:var(--text-muted)">${hint||''}</div>
+    <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="addScoreCol('${c.id}','${scoreKey}')">+ Column</button>
+    <button class="btn btn-ghost btn-sm" onclick="removeScoreCol('${c.id}','${scoreKey}')">- Column</button>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr>
+      <th style="width:30px">#</th>
+      <th>Student Name</th>
+      <th>SR Code</th>
+      ${colLabels.map((l,i)=>`<th class="center" style="min-width:70px" contenteditable="true" onblur="updateColLabel('${c.id}','${scoreKey}',${i},this.textContent)">${esc(l)}</th>`).join('')}
+      <th class="center">Average</th>
+      <th class="center">Computed%</th>
+    </tr></thead>
+    <tbody>
+    ${students.length ? students.map(st=>{
+      const scores = st.scores[scoreKey]||[];
+      while(scores.length<cols) scores.push('');
+      st.scores[scoreKey]=scores;
+      const avg = scores.reduce((a,v)=>a+(+v||0),0)/cols;
+      const pct = scoreKey==='prelim'||scoreKey==='midterm'||scoreKey==='finals'
+        ? convertScore(avg, c.exam_items[scoreKey]||80)
+        : avg;
+      return `<tr>
+        <td class="center text-muted" style="font-size:11px">${esc(st.no||'')}</td>
+        <td style="font-weight:600">${esc(st.name||'—')}</td>
+        <td style="font-family:monospace;font-size:11px">${esc(st.srcode||'')}</td>
+        ${scores.map((v,i)=>`<td class="editable-cell center" onclick="focusScore(this)">
+          <input type="number" min="0" step="0.5" value="${v}"
+            onblur="updateScore(this,'${c.id}','${st.id}','${scoreKey}',${i})"
+            onkeydown="if(event.key==='Enter')this.blur()">
+        </td>`).join('')}
+        <td class="center"><strong>${avg.toFixed(1)}</strong></td>
+        <td class="center"><strong class="${pct>=75?'grade-pass':'grade-fail'}">${pct.toFixed(1)}%</strong></td>
+      </tr>`;
+    }).join('') :
+    `<tr><td colspan="${5+cols}" class="center text-muted" style="padding:20px">No students. Add students in Class Data → Student Roster.</td></tr>`}
+    </tbody>
+  </table>
+  </div>`;
+}
+
+function focusScore(cell) {
+  const inp = cell.querySelector('input');
+  if(inp) { inp.focus(); inp.select(); }
+}
+
+function updateScore(inp, cid, sid, key, idx) {
+  const c=getCourse(cid); if(!c) return;
+  const st=(c.students||[]).find(s=>s.id===sid); if(!st) return;
+  if(!st.scores[key]) st.scores[key]=[];
+  st.scores[key][idx] = inp.value===''?'':+inp.value;
+  saveState();
+}
+
+function addScoreCol(cid, key) {
+  const c=getCourse(cid); if(!c) return;
+  const labels = c[`${key}_labels`]||(c[`${key}_labels`]=[]);
+  labels.push(key.charAt(0).toUpperCase()+key.slice(1)+' '+(labels.length+1));
+  (c.students||[]).forEach(st=>{ if(!st.scores[key]) st.scores[key]=[]; st.scores[key].push(''); });
+  saveState(); renderContent();
+}
+
+function removeScoreCol(cid, key) {
+  const c=getCourse(cid); if(!c) return;
+  const labels = c[`${key}_labels`]||[];
+  if(labels.length<=1){ toast('At least 1 column required','error'); return; }
+  labels.pop();
+  (c.students||[]).forEach(st=>{ if(st.scores[key]&&st.scores[key].length>1) st.scores[key].pop(); });
+  saveState(); renderContent();
+}
+
+function updateColLabel(cid, key, idx, val) {
+  const c=getCourse(cid); if(!c) return;
+  if(!c[`${key}_labels`]) c[`${key}_labels`]=[];
+  c[`${key}_labels`][idx]=val.trim();
+  saveState();
+}
+
+function getColLabels(c, key, defaults) {
+  const stored = c[`${key}_labels`];
+  if(stored && stored.length) return stored;
+  c[`${key}_labels`] = defaults.slice();
+  return c[`${key}_labels`];
+}
+
+function renderMajorInput(c) {
+  const st = APP.currentSubTab||'major';
+  // Sub-sub tabs for PE/ME/FE
+  const examTabs = [{id:'prelim',label:'Prelim (PE)'},{id:'midterm',label:'Midterm (ME)'},{id:'finals',label:'Finals (FE)'}];
+  const activeExam = c._examTab||'prelim';
+  const examTabsHTML = `<div style="display:flex;gap:6px;margin-bottom:12px">
+    ${examTabs.map(e=>`<button class="btn btn-sm ${activeExam===e.id?'btn-navy':'btn-ghost'}" onclick="setExamTab('${c.id}','${e.id}')">${e.label}</button>`).join('')}
+  </div>`;
+  const labels = getColLabels(c, activeExam, [activeExam.charAt(0).toUpperCase()+activeExam.slice(1)+' Exam']);
+  return examTabsHTML + renderScoreTable(c, activeExam, labels, `${activeExam.charAt(0).toUpperCase()+activeExam.slice(1)} Examination`,
+    `(Formula: (score/${c.exam_items[activeExam]||80})×62.5+37.5)`);
+}
+
+function setExamTab(cid, tab) {
+  const c=getCourse(cid); if(!c) return;
+  c._examTab=tab; saveState(); renderContent();
+}
+
+function renderActivityInput(c) {
+  const labels = getColLabels(c,'activity',['Recitation 1','Activity 1','Activity 2']);
+  return renderScoreTable(c,'activity',labels,'Class Activity / Student Engagement','(enter scores 0–100)');
+}
+
+function renderLabIndInput(c) {
+  const labels = getColLabels(c,'lab_ind',['IND 1','IND 2','IND 3','IND 4']);
+  return renderScoreTable(c,'lab_ind',labels,'Laboratory — Individual','(enter scores 0–100)');
+}
+
+function renderLabGrpInput(c) {
+  const groups = c.groups||[];
+  const students = c.students||[];
+  return `
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <button class="btn btn-primary" onclick="addGroup('${c.id}')">+ Add Group</button>
+  </div>
+  ${groups.length ? groups.map(grp=>renderGroupBlock(grp,c)).join('') :
+    '<div class="empty-state"><div class="empty-icon">👥</div><h3>No groups</h3><p>Add groups for peer grading.</p></div>'}`;
+}
+
+function renderGroupBlock(grp, c) {
+  const allStudents = c.students||[];
+  return `<div class="card mb-12">
+    <div class="card-header">
+      <div class="card-title">Group: ${esc(grp.name||grp.id)}</div>
+      <div style="font-size:12px;color:var(--text-muted)">Group Score: <strong>${grp.score||0}</strong></div>
+      <input type="number" class="form-control" style="width:80px" value="${grp.score||0}"
+        oninput="updateGroupScore('${c.id}','${grp.id}',this.value)" placeholder="Score">
+      <button class="btn btn-danger btn-xs" onclick="deleteGroup('${c.id}','${grp.id}')">Del</button>
+    </div>
+    <div class="card-body" style="padding:0">
+      <table>
+        <thead><tr>
+          <th>Student</th>
+          <th class="center">Peer % (given by peers)</th>
+          <th class="center">Total Score</th>
+        </tr></thead>
+        <tbody>
+        ${(grp.members||[]).map(mid=>{
+          const st = allStudents.find(s=>s.id===mid);
+          const peerPct = grp.peerPct?grp.peerPct[mid]||100:100;
+          const total = ((grp.score||0)*peerPct/100).toFixed(1);
+          return `<tr>
+            <td>${st?esc(st.name):'<em>Unknown</em>'}</td>
+            <td class="center"><input type="number" min="0" max="100" value="${peerPct}" style="width:70px;text-align:center;border:1px solid var(--border);border-radius:4px;padding:3px"
+              oninput="updatePeerPct('${c.id}','${grp.id}','${mid}',this.value)"></td>
+            <td class="center"><strong>${total}</strong></td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="3" class="center text-muted">No members. Edit group to add.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function addGroup(cid) {
+  const c=getCourse(cid); if(!c) return;
+  const students=c.students||[];
+  const opts=students.map(s=>`<option value="${s.id}">${esc(s.name||s.srcode)}</option>`).join('');
+  showModal('Add Group', `
+    <div class="form-group"><label class="form-label">Group Name</label>
+      <input id="grp-name" class="form-control" placeholder="e.g. Group 1"></div>
+    <div class="form-group"><label class="form-label">Members (hold Ctrl/Cmd to select multiple)</label>
+      <select id="grp-members" class="form-control" multiple style="height:160px">${opts}</select></div>
+  `, ()=>{
+    const name=document.getElementById('grp-name').value.trim()||'Group';
+    const sel=[...document.getElementById('grp-members').selectedOptions].map(o=>o.value);
+    if(!c.groups) c.groups=[];
+    const grp={id:uid(),name,members:sel,score:0,peerPct:{}};
+    sel.forEach(sid=>{grp.peerPct[sid]=100;});
+    c.groups.push(grp);
+    saveState(); renderContent(); toast('Group added','success'); return true;
+  });
+}
+
+function deleteGroup(cid,gid) {
+  const c=getCourse(cid); if(!c) return;
+  c.groups=(c.groups||[]).filter(g=>g.id!==gid);
+  saveState(); renderContent();
+}
+
+function updateGroupScore(cid,gid,val) {
+  const c=getCourse(cid); if(!c) return;
+  const g=(c.groups||[]).find(x=>x.id===gid); if(!g) return;
+  g.score=+val||0;
+  // Update lab_grp scores for members
+  (g.members||[]).forEach(sid=>{
+    const st=(c.students||[]).find(s=>s.id===sid); if(!st) return;
+    if(!st.scores.lab_grp) st.scores.lab_grp=[];
+    const pct=(g.peerPct||{})[sid]||100;
+    const score=g.score*pct/100;
+    // Store avg of all group scores
+    const gIdx=c.groups.indexOf(g);
+    while(st.scores.lab_grp.length<=gIdx) st.scores.lab_grp.push(0);
+    st.scores.lab_grp[gIdx]=score;
+  });
+  saveState();
+}
+
+function updatePeerPct(cid,gid,sid,val) {
+  const c=getCourse(cid); if(!c) return;
+  const g=(c.groups||[]).find(x=>x.id===gid); if(!g) return;
+  if(!g.peerPct) g.peerPct={};
+  g.peerPct[sid]=+val||100;
+  updateGroupScore(cid,gid,g.score);
+}
+
+function renderOthersInput(c) {
+  const labels = getColLabels(c,'others',['Other 1']);
+  return renderScoreTable(c,'others',labels,'Other Assessments','(customizable)');
+}
+
+// ─── ATTENDANCE ────────────────────────────────────────────────
+function renderAttendance(c) {
+  const dates = c.attendance_dates||[];
+  const students = c.students||[];
+  return `
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
+    <button class="btn btn-primary" onclick="addAttendanceDate('${c.id}')">+ Add Date</button>
+    <button class="btn btn-ghost" onclick="exportAttCSV('${c.id}')">⬇ Export CSV</button>
+    <div style="font-size:12px;color:var(--text-muted);margin-left:auto">
+      Legend: <span class="att-btn present" style="width:22px;height:22px;font-size:9px">P</span> Present
+      <span class="att-btn absent" style="width:22px;height:22px;font-size:9px">A</span> Absent
+      <span class="att-btn late" style="width:22px;height:22px;font-size:9px">L</span> Late
+      <span class="att-btn excused" style="width:22px;height:22px;font-size:9px">E</span> Excused
+    </div>
+  </div>
+  <div class="table-wrap" style="max-height:calc(100vh - 280px)">
+  <table>
+    <thead><tr>
+      <th style="position:sticky;left:0;background:var(--navy);z-index:3">#</th>
+      <th style="position:sticky;left:30px;background:var(--navy);z-index:3;min-width:150px">Name</th>
+      ${dates.map(d=>`<th class="center" style="min-width:70px;font-size:10px">
+        ${esc(d)}<br><button class="btn btn-xs" style="background:rgba(255,255,255,.2);color:#fff;padding:1px 4px;margin-top:2px" onclick="deleteAttDate('${c.id}','${d}')">✕</button>
+      </th>`).join('')}
+      <th class="center">Present</th>
+      <th class="center">Rate%</th>
+    </tr></thead>
+    <tbody>
+    ${students.length ? students.map(st=>{
+      let present=0;
+      const cells = dates.map(d=>{
+        const val=st.attendance[d]||'';
+        if(val==='P') present++;
+        return `<td class="center"><button class="att-btn ${val==='P'?'present':val==='A'?'absent':val==='L'?'late':val==='E'?'excused':''}"
+          onclick="cycleAtt('${c.id}','${st.id}','${d}',this)">${val||'·'}</button></td>`;
+      }).join('');
+      const rate = dates.length ? Math.round(present/dates.length*100):100;
+      return `<tr>
+        <td style="position:sticky;left:0;background:#fff;z-index:1;font-size:11px;color:var(--text-muted)">${st.no||''}</td>
+        <td style="position:sticky;left:30px;background:#fff;z-index:1;font-weight:600;white-space:nowrap">${esc(st.name||'—')}</td>
+        ${cells}
+        <td class="center"><strong>${present}</strong></td>
+        <td class="center"><span class="${rate>=75?'badge-pass':'badge-fail'}">${rate}%</span></td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="${4+dates.length}" class="center text-muted" style="padding:20px">No students.</td></tr>`}
+    </tbody>
+  </table>
+  </div>`;
+}
+
+function bindAttendance(c) {}
+
+const ATT_CYCLE = {'':`P`,'P':'A','A':'L','L':'E','E':''};
+function cycleAtt(cid,sid,date,btn) {
+  const c=getCourse(cid); if(!c) return;
+  const st=(c.students||[]).find(s=>s.id===sid); if(!st) return;
+  const cur=st.attendance[date]||'';
+  const next=ATT_CYCLE[cur];
+  st.attendance[date]=next;
+  btn.className='att-btn'+(next==='P'?' present':next==='A'?' absent':next==='L'?' late':next==='E'?' excused':'');
+  btn.textContent=next||'·';
+  saveState();
+}
+
+function addAttendanceDate(cid) {
+  const c=getCourse(cid); if(!c) return;
+  const today=new Date().toISOString().slice(0,10);
+  showModal('Add Attendance Date','<div class="form-group"><label class="form-label">Date</label><input id="att-date" class="form-control" type="date" value="'+today+'"></div>',()=>{
+    const d=document.getElementById('att-date').value;
+    if(!d){toast('Date required','error');return false;}
+    if(!c.attendance_dates) c.attendance_dates=[];
+    if(c.attendance_dates.includes(d)){toast('Date already exists','error');return false;}
+    c.attendance_dates.push(d);
+    c.attendance_dates.sort();
+    saveState(); renderContent(); toast('Date added','success'); return true;
+  });
+}
+
+function deleteAttDate(cid, date) {
+  const c=getCourse(cid); if(!c) return;
+  if(!confirm_dialog('Remove this attendance date?')) return;
+  c.attendance_dates=(c.attendance_dates||[]).filter(d=>d!==date);
+  saveState(); renderContent();
+}
+
+// ─── GRADE SUMMARY ────────────────────────────────────────────
+function renderGradeSummary(c) {
+  const students = c.students||[];
+  const g = c.grading||{};
+  return `
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn btn-ghost" onclick="exportGradesExcel('${c.id}')">📊 Export Excel/CSV</button>
+    <button class="btn btn-ghost" onclick="printGradeSummary()">🖨 Print</button>
+    <button class="btn btn-ghost" onclick="emailAllGrades('${c.id}')">✉ Email All Students</button>
+  </div>
+  <div class="table-wrap">
+  <table id="grade-summary-table">
+    <thead>
+      <tr>
+        <th rowspan="2" style="width:30px">#</th>
+        <th rowspan="2" style="min-width:160px">Student Name</th>
+        <th rowspan="2">SR Code</th>
+        <th class="center" colspan="3">Major Exams</th>
+        <th class="center">Activity</th>
+        <th class="center">Lab Work</th>
+        <th class="center">Attendance</th>
+        <th class="center" rowspan="2">Final%</th>
+        <th class="center" rowspan="2">Grade</th>
+        <th class="center" rowspan="2">Remarks</th>
+        <th rowspan="2">Missing</th>
+      </tr>
+      <tr>
+        <th class="center">Prelim<br><span style="font-weight:400;font-size:10px">(${g.prelim||15}%)</span></th>
+        <th class="center">Midterm<br><span style="font-weight:400;font-size:10px">(${g.midterm||25}%)</span></th>
+        <th class="center">Finals<br><span style="font-weight:400;font-size:10px">(${g.finals||25}%)</span></th>
+        <th class="center"><span style="font-size:10px;font-weight:400">(${g.activity||30}%)</span></th>
+        <th class="center"><span style="font-size:10px;font-weight:400">(${g.lab||20}%)</span></th>
+        <th class="center"><span style="font-size:10px;font-weight:400">(${g.attendance||5}%)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+    ${students.length ? students.map(st=>{
+      const gr=computeStudentGrade(st,c);
+      const missing=[];
+      if(!st.scores.prelim||!st.scores.prelim.some(v=>v!==''))missing.push('PE');
+      if(!st.scores.midterm||!st.scores.midterm.some(v=>v!==''))missing.push('ME');
+      if(!st.scores.finals||!st.scores.finals.some(v=>v!==''))missing.push('FE');
+      if(!st.scores.activity||!st.scores.activity.some(v=>v!==''))missing.push('Activity');
+      const missingHTML=missing.length?missing.map(m=>`<span style="background:rgba(220,53,69,.12);color:var(--danger);padding:1px 5px;border-radius:10px;font-size:10px;margin-right:2px">${m}</span>`).join(''):'<span style="color:var(--success);font-size:11px">✓ Complete</span>';
+      return `<tr>
+        <td class="center text-muted" style="font-size:11px">${st.no||''}</td>
+        <td style="font-weight:600">${esc(st.name||'—')}</td>
+        <td style="font-family:monospace;font-size:11px">${esc(st.srcode||'')}</td>
+        <td class="center ${gr.prelimPct>=75?'grade-pass':'grade-fail'}">${gr.prelimPct.toFixed(1)}%</td>
+        <td class="center ${gr.midtermPct>=75?'grade-pass':'grade-fail'}">${gr.midtermPct.toFixed(1)}%</td>
+        <td class="center ${gr.finalsPct>=75?'grade-pass':'grade-fail'}">${gr.finalsPct.toFixed(1)}%</td>
+        <td class="center ${gr.actPct>=75?'grade-pass':'grade-fail'}">${gr.actPct.toFixed(1)}%</td>
+        <td class="center ${gr.labPct>=75?'grade-pass':'grade-fail'}">${gr.labPct.toFixed(1)}%</td>
+        <td class="center ${gr.attPct>=75?'grade-pass':'grade-fail'}">${gr.attPct.toFixed(1)}%</td>
+        <td class="center fw-700">${gr.totalPct.toFixed(2)}%</td>
+        <td class="center"><span class="grade-num ${gr.passed?'grade-pass':'grade-fail'}">${gr.eq}</span></td>
+        <td class="center"><span class="${gr.passed?'badge-pass':'badge-fail'}">${gr.passed?'PASSED':'FAILED'}</span></td>
+        <td>${missingHTML}</td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="13" class="center text-muted" style="padding:20px">No students enrolled.</td></tr>`}
+    </tbody>
+  </table>
+  </div>`;
+}
+
+function bindGradeSummary(c) {}
+
+function printGradeSummary() { window.print(); }
+
+// ═══════════════════════════════════════════════════════════════
+// ║  SETTINGS
+// ═══════════════════════════════════════════════════════════════
+function renderSettings() {
+  return `
+  <div class="card mb-16">
+    <div class="card-header"><div class="card-title">⚙️ General Settings</div></div>
+    <div class="card-body">
+      <div class="form-group"><label class="form-label">App Title</label>
+        <input id="set-title" class="form-control" value="ClassRecord Pro"></div>
+      <div class="form-group"><label class="form-label">Default Institution</label>
+        <input id="set-inst" class="form-control" placeholder="e.g. Batangas State University"></div>
+      <div class="form-row form-row-2">
+        <div class="form-group"><label class="form-label">Instructor Name</label>
+          <input id="set-instructor" class="form-control" placeholder="Engr. J. Molinar, REE, RME"></div>
+        <div class="form-group"><label class="form-label">Contact Email</label>
+          <input id="set-email" class="form-control" type="email" placeholder="instructor@school.edu.ph"></div>
+      </div>
+      <button class="btn btn-primary mt-16" onclick="saveSettings()">Save Settings</button>
+    </div>
+  </div>
+  <div class="card mb-16">
+    <div class="card-header"><div class="card-title">💾 Data Management</div></div>
+    <div class="card-body">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="exportJSON()">⬇ Backup to JSON</button>
+        <button class="btn btn-ghost" onclick="importJSON()">⬆ Import from JSON</button>
+        <button class="btn btn-danger" onclick="clearAllData()">🗑 Clear All Data</button>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text-muted)">
+        Stored: <strong id="storage-size">—</strong> | Last saved: <strong>${new Date().toLocaleString()}</strong>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindSettings() {
+  try {
+    const s = JSON.stringify(APP).length;
+    const el = document.getElementById('storage-size');
+    if(el) el.textContent = s > 1024 ? (s/1024).toFixed(1)+' KB' : s+' B';
+  } catch(e){}
+}
+
+function saveSettings() { toast('Settings saved','success'); }
+
+function clearAllData() {
+  if(!confirm_dialog('DELETE ALL data? This cannot be undone!')) return;
+  if(!confirm_dialog('Are you SURE? All schools, courses, and student data will be lost.')) return;
+  APP = { schools:[], activeSchoolId:null, activeCourseId:null, currentView:'dashboard', currentTab:null, currentSubTab:null };
+  saveState(); renderContent(); toast('All data cleared');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  SCHOOL MANAGER (QUICK SWITCH)
+// ═══════════════════════════════════════════════════════════════
+function openSchoolManager() {
+  const listHTML = APP.schools.map(s=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:${APP.activeSchoolId===s.id?'rgba(0,123,255,.1)':'var(--bg)'};margin-bottom:6px;cursor:pointer" onclick="selectSchool('${s.id}')">
+      <span style="font-size:20px">🏫</span>
+      <div style="flex:1">
+        <div style="font-weight:700">${esc(s.name)}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${(s.courses||[]).length} course(s)</div>
+      </div>
+      ${APP.activeSchoolId===s.id?'<span style="color:var(--accent);font-weight:700">Active</span>':''}
+    </div>`).join('') || '<div class="text-muted" style="font-size:13px">No schools. <a href="#" onclick="closeModal();openAddSchool()">Add one</a>.</div>';
+  showModal('Switch School', listHTML, null, 'Done');
+}
+
+function selectSchool(sid) {
+  APP.activeSchoolId = sid;
+  const sch = getActiveSchool();
+  APP.activeCourseId = sch?.courses?.[0]?.id || null;
+  saveState(); renderSidebar(); closeModal();
+  toast('School switched to '+sch?.name,'success');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  EMAIL (Gmail link)
+// ═══════════════════════════════════════════════════════════════
+function emailStudent(sid, cid) {
+  const c=getCourse(cid); if(!c) return;
+  const st=(c.students||[]).find(s=>s.id===sid); if(!st||!st.email){ toast('No email for this student','error'); return; }
+  const g=computeStudentGrade(st,c);
+  const subject=`Grade Notice – ${c.code} ${c.section}`;
+  const body=`Dear ${st.name||'Student'},\n\nHere is your current grade summary for ${c.code} (${c.desc}):\n\nPrelim: ${g.prelimPct.toFixed(1)}%\nMidterm: ${g.midtermPct.toFixed(1)}%\nFinals: ${g.finalsPct.toFixed(1)}%\nActivity: ${g.actPct.toFixed(1)}%\nLaboratory: ${g.labPct.toFixed(1)}%\nAttendance: ${g.attPct.toFixed(1)}%\n\nFinal Grade: ${g.eq} (${g.totalPct.toFixed(2)}%)\nRemarks: ${g.passed?'PASSED':'FAILED'}\n\nRegards,\n${c.instructor||'Instructor'}`;
+  window.open(`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(st.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+}
+
+function emailAllGrades(cid) {
+  const c=getCourse(cid); if(!c) return;
+  const students=(c.students||[]).filter(s=>s.email);
+  if(!students.length){ toast('No students have email addresses','error'); return; }
+  toast(`Opening Gmail for ${students.length} students…`);
+  students.forEach(st=>emailStudent(st.id,cid));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  EXPORT / IMPORT
+// ═══════════════════════════════════════════════════════════════
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(APP, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ClassRecord_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('Backup downloaded','success');
+}
+
+function importJSON() { document.getElementById('file-import-json').click(); }
+
+function handleJSONImport(e) {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    try {
+      const data = JSON.parse(ev.target.result);
+      if(!data.schools) throw new Error('Invalid file');
+      if(!confirm_dialog('This will replace ALL current data. Continue?')) return;
+      APP = data;
+      saveState(); renderContent(); toast('Data imported successfully','success');
+    } catch(err) { toast('Invalid JSON file','error'); }
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+function exportClassCSV(cid) {
+  const c=getCourse(cid); if(!c) return;
+  const rows=[['No','Name','SR Code','Email']];
+  (c.students||[]).forEach(st=>rows.push([st.no,st.name,st.srcode,st.email]));
+  downloadCSV(rows, `${c.code}_Roster.csv`);
+}
+
+function exportGradesExcel(cid) {
+  const c=getCourse(cid); if(!c) return;
+  const g=c.grading||{};
+  const rows=[['No','Name','SR Code','Prelim%','Midterm%','Finals%','Activity%','Lab%','Att%','Final%','Equiv','Remarks']];
+  (c.students||[]).forEach(st=>{
+    const gr=computeStudentGrade(st,c);
+    rows.push([st.no,st.name,st.srcode,
+      gr.prelimPct.toFixed(2),gr.midtermPct.toFixed(2),gr.finalsPct.toFixed(2),
+      gr.actPct.toFixed(2),gr.labPct.toFixed(2),gr.attPct.toFixed(2),
+      gr.totalPct.toFixed(2),gr.eq,gr.passed?'PASSED':'FAILED']);
+  });
+  downloadCSV(rows, `${c.code}_Grades.csv`);
+}
+
+function exportAttCSV(cid) {
+  const c=getCourse(cid); if(!c) return;
+  const dates=c.attendance_dates||[];
+  const rows=[['No','Name','SR Code',...dates,'Present','Rate%']];
+  (c.students||[]).forEach(st=>{
+    let present=0;
+    const atts=dates.map(d=>{ const v=st.attendance[d]||''; if(v==='P') present++; return v||''; });
+    const rate=dates.length?Math.round(present/dates.length*100):100;
+    rows.push([st.no,st.name,st.srcode,...atts,present,rate+'%']);
+  });
+  downloadCSV(rows, `${c.code}_Attendance.csv`);
+}
+
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  toast('CSV downloaded','success');
+}
+
+function importStudentCSV(cid) {
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='.csv';
+  inp.onchange=e=>{
+    const file=e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const lines=ev.target.result.split('\n').filter(l=>l.trim());
+      const c=getCourse(cid); if(!c) return;
+      const header=lines[0].toLowerCase();
+      for(let i=1;i<lines.length;i++){
+        const parts=lines[i].split(',').map(v=>v.trim().replace(/^"|"$/g,''));
+        const st=newStudent();
+        st.no=parts[0]||String(i);
+        st.name=parts[1]||'';
+        st.srcode=parts[2]||'';
+        st.email=parts[3]||'';
+        if(st.name) c.students.push(st);
+      }
+      saveState(); renderContent(); toast('Students imported','success');
+    };
+    reader.readAsText(file);
+  };
+  inp.click();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  MODAL SYSTEM
+// ═══════════════════════════════════════════════════════════════
+function showModal(title, bodyHTML, onConfirm, confirmLabel='Save') {
+  closeModal();
+  const overlay = document.createElement('div');
+  overlay.className='modal-overlay'; overlay.id='modal-overlay';
+  overlay.innerHTML=`
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">${esc(title)}</div>
+      <span class="modal-close" onclick="closeModal()">✕</span>
+    </div>
+    <div class="modal-body">${bodyHTML}</div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      ${onConfirm?`<button class="btn btn-primary" id="modal-confirm">${esc(confirmLabel)}</button>`:`<button class="btn btn-primary" onclick="closeModal()">${esc(confirmLabel)}</button>`}
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+  if(onConfirm) {
+    document.getElementById('modal-confirm').onclick=()=>{ if(onConfirm()!==false) closeModal(); };
+  }
+}
+
+function closeModal() {
+  const el = document.getElementById('modal-overlay');
+  if(el) el.remove();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  GLOBAL SEARCH
+// ═══════════════════════════════════════════════════════════════
+function globalSearch(q) {
+  if(!q.trim()) return;
+  const ql=q.toLowerCase();
+  const matches=[];
+  APP.schools.forEach(s=>(s.courses||[]).forEach(c=>{
+    (c.students||[]).forEach(st=>{
+      if(st.name.toLowerCase().includes(ql)||st.srcode.toLowerCase().includes(ql)) {
+        matches.push({type:'student',name:st.name,sub:c.code+' '+c.section,cid:c.id,sid:st.id});
+      }
+    });
+    if(c.code.toLowerCase().includes(ql)||c.desc.toLowerCase().includes(ql)) {
+      matches.push({type:'course',name:c.code+' – '+c.desc,sub:s.name,cid:c.id});
+    }
+  }));
+  if(!matches.length) return;
+  const html = matches.slice(0,8).map(m=>`
+    <div style="padding:8px;border-radius:6px;background:var(--bg);margin-bottom:6px;cursor:pointer;display:flex;gap:10px;align-items:center"
+         onclick="closeModal();${m.type==='course'?`navToCourse('${m.cid}')`:` navToCourse('${m.cid}','classdata','roster')`}">
+      <span>${m.type==='course'?'📘':'👤'}</span>
+      <div><div style="font-weight:700">${esc(m.name)}</div><div style="font-size:11px;color:var(--text-muted)">${esc(m.sub)}</div></div>
+    </div>`).join('');
+  showModal(`Search: "${q}"`, html, null, 'Close');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║  INIT
+// ═══════════════════════════════════════════════════════════════
+loadState();
+renderContent();
+
+// Auto-save every 60s
+setInterval(saveState, 60000);
+
+/* ===== v2 ADD-ON: Calendar, Reminders, Notes ===== */
+(function(){
+const p2=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const q=s=>esc(s).replace(/"/g,'&quot;'),$=id=>document.getElementById(id);
+const ens=()=>{APP.notes=APP.notes||[];APP.events=APP.events||[]};
+const now=new Date();let CAL={y:now.getFullYear(),m:now.getMonth(),sel:ds(now)},NF='all',NQ='';
+const courses=()=>APP.schools.flatMap(s=>(s.courses||[]).map(c=>({id:c.id,label:(c.code||'')+' '+(c.section||'')+' · '+s.name})));
+const copt=v=>'<option value="">— General —</option>'+courses().map(c=>`<option value="${c.id}"${c.id===v?' selected':''}>${esc(c.label)}</option>`).join('');
+const cname=id=>{const c=courses().find(x=>x.id===id);return c?c.label:''};
+const V=id=>$(id).value;
+
+/* shell: bottom nav, FAB, drawer entries, meta */
+document.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#0a2a43">');
+document.body.insertAdjacentHTML('beforeend','<div id="bnav"></div><button id="fab" onclick="fabAdd()">+</button>');
+const gen=document.querySelector('.sidebar-section');
+gen.insertAdjacentHTML('beforeend','<div class="sidebar-item" id="nav-calendar" onclick="navTo(\'calendar\')"><span class="icon">🗓️</span> Calendar &amp; Reminders</div><div class="sidebar-item" id="nav-notes" onclick="navTo(\'notes\')"><span class="icon">📝</span> Lecture Notes &amp; Minutes</div>');
+$('main').addEventListener('click',()=>$('sidebar').classList.remove('open'));
+function bnav(){const v=APP.currentView,it=[['dashboard','🏠','Home'],['calendar','🗓️','Calendar'],['notes','📝','Notes'],['schools','📘','Classes'],['settings','⚙️','More']];
+ $('bnav').innerHTML=it.map(i=>`<div class="${(v===i[0]||(v==='course'&&i[0]==='schools')||(v==='schedule'&&i[0]==='calendar'))?'on':''}" onclick="navTo('${i[0]}')"><span>${i[1]}</span>${i[2]}</div>`).join('');
+ $('fab').style.display=(v==='calendar'||v==='notes')?'block':'none'}
+
+/* router patch */
+const oldRC=renderContent;
+renderContent=function(){ens();if(APP.currentView==='calendar'){renderSidebar();setTopbar('Calendar','& reminders');$('content').innerHTML=calHTML()}
+ else if(APP.currentView==='notes'){renderSidebar();setTopbar('Notes','lectures & minutes');$('content').innerHTML=notesHTML()}
+ else oldRC();bnav();$('content').scrollTop=0};
+window.fabAdd=()=>APP.currentView==='notes'?openNote():openEvent();
+
+/* ---------- CALENDAR ---------- */
+function classesOn(dateStr){const d=new Date(dateStr+'T00:00'),dn=DAYS[(d.getDay()+6)%7],out=[];
+ APP.schools.forEach(s=>(s.courses||[]).forEach(c=>{if(c.schedule&&c.schedule.day===dn&&c.schedule.time)out.push({t:c.schedule.time,title:(c.code||'')+' '+(c.section||''),sub:(c.desc||'')+' · '+s.name+(c.schedule.room?' · '+c.schedule.room:''),cid:c.id})}));return out}
+function calHTML(){const f=new Date(CAL.y,CAL.m,1),first=(f.getDay()+6)%7,n=new Date(CAL.y,CAL.m+1,0).getDate(),td=ds(new Date());
+ let g=DAYS.map(d=>`<b>${d[0]}${d[1]}</b>`).join('')+'<span></span>'.repeat(first);
+ for(let i=1;i<=n;i++){const k=CAL.y+'-'+p2(CAL.m+1)+'-'+p2(i),ev=APP.events.some(e=>e.date===k),cl=classesOn(k).length;
+  g+=`<div class="cd${k===td?' t':''}${k===CAL.sel?' s':''}" onclick="calSel('${k}')">${i}${cl?'<i class="c"></i>':''}${ev?'<i class="e"></i>':''}</div>`}
+ const evs=APP.events.filter(e=>e.date===CAL.sel).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),cls=classesOn(CAL.sel).sort((a,b)=>a.t.localeCompare(b.t));
+ const rows=cls.map(c=>`<div class="row2"><div class="tm">${esc(c.t)}</div><div class="fl"><b>🎓 ${esc(c.title)}</b><div class="sm">${esc(c.sub)}</div></div><button class="btn btn-ghost btn-xs" onclick="navToCourse('${c.cid}')">Open</button></div>`).join('')
+ +evs.map(e=>`<div class="row2"><div class="tm">${esc(e.time||'all day')}</div><div class="fl" onclick="openEvent('${e.id}')"><b class="${e.done?'done':''}">${esc(e.title)}</b><div class="sm">${esc(cname(e.cid))}${e.remind!==''&&e.time?' · 🔔 '+(+e.remind?e.remind+' min before':'at time'):''}</div></div><input type="checkbox" ${e.done?'checked':''} onchange="evDone('${e.id}',this.checked)"></div>`).join('');
+ const up=APP.events.filter(e=>!e.done&&(e.date+'T'+(e.time||'00:00'))>=ds(new Date())+'T00:00').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
+ const perm=('Notification' in window&&Notification.permission!=='granted')?`<button class="btn btn-ghost btn-sm" onclick="askNotif()">🔔 Enable alerts</button>`:'';
+ return `<div class="card mb-12"><div class="card-body"><div class="flex" style="align-items:center;margin-bottom:8px"><button class="btn btn-ghost btn-sm" onclick="calNav(-1)">‹</button><b class="flex-1 text-center" style="font-size:16px">${f.toLocaleString('en',{month:'long',year:'numeric'})}</b><button class="btn btn-ghost btn-sm" onclick="calNav(1)">›</button></div><div class="cal">${g}</div><div class="sm text-muted mt-8" style="font-size:11px">🟢 class &nbsp; 🔴 event/reminder &nbsp; ${perm}</div></div></div>
+ <div class="card mb-12"><div class="card-header"><div class="card-title">${new Date(CAL.sel+'T00:00').toLocaleDateString('en',{weekday:'long',month:'short',day:'numeric'})}</div></div><div class="card-body">${rows||'<div class="text-muted">Nothing scheduled. Tap + to add a reminder.</div>'}</div></div>
+ <div class="card"><div class="card-header"><div class="card-title">⏰ Upcoming</div></div><div class="card-body">${up.map(e=>`<div class="row2" onclick="calSel('${e.date}')"><div class="tm">${e.date.slice(5)}</div><div class="fl"><b>${esc(e.title)}</b><div class="sm">${esc(e.time||'all day')} ${esc(cname(e.cid))}</div></div></div>`).join('')||'<div class="text-muted">No upcoming items.</div>'}</div></div>`}
+window.calNav=d=>{CAL.m+=d;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}renderContent()};
+window.calSel=k=>{CAL.sel=k;if(APP.currentView!=='calendar')APP.currentView='calendar';renderContent()};
+window.evDone=(id,v)=>{APP.events.find(e=>e.id===id).done=v;saveState();renderContent()};
+window.askNotif=()=>{try{Notification.requestPermission().then(()=>renderContent())}catch(e){toast('Alerts not supported here')}};
+window.openEvent=id=>{const e=id?APP.events.find(x=>x.id===id):{title:'',date:CAL.sel,time:'',remind:'15',cid:'',note:''};
+ showModal(id?'Edit reminder':'New event / reminder',`<div class="ml">Title</div><input class="mi" id="e-t" value="${q(e.title)}" placeholder="e.g. Quiz 2, submit grades"><div class="ml">Date</div><input class="mi" id="e-d" type="date" value="${e.date}"><div class="ml">Time (optional)</div><input class="mi" id="e-h" type="time" value="${e.time||''}"><div class="ml">Remind me</div><select class="mi" id="e-r"><option value="0">At the time</option>${[5,15,30,60,1440].map(m=>`<option value="${m}"${String(m)===String(e.remind)?' selected':''}>${m===1440?'1 day':m+' min'} before</option>`).join('')}<option value=""${e.remind===''?' selected':''}>No reminder</option></select><div class="ml">Course</div><select class="mi" id="e-c">${copt(e.cid)}</select>${id?'<button class="btn btn-danger btn-sm" onclick="delEvent(\''+id+'\')">Delete</button>':''}`,
+ ()=>{const t=V('e-t').trim();if(!t||!V('e-d')){toast('Title and date required','error');return false}
+  const o={title:t,date:V('e-d'),time:V('e-h'),remind:V('e-r'),cid:V('e-c')};
+  if(id)Object.assign(e,o,{notified:false});else APP.events.push({id:uid(),done:false,notified:false,...o});
+  saveState();CAL.sel=o.date;renderContent();toast('Saved','success')})};
+window.delEvent=id=>{if(!confirm_dialog('Delete this item?'))return;APP.events=APP.events.filter(e=>e.id!==id);saveState();closeModal();renderContent()};
+
+/* ---------- reminders engine ---------- */
+function fire(e){const msg=e.title+(e.time?' at '+e.time:'');toast('⏰ '+msg);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(x){}
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('Reminder',{body:msg})}catch(x){}
+ e.notified=true;saveState()}
+function check(){ens();const n=Date.now();APP.events.forEach(e=>{if(e.done||e.notified||e.remind===''||!e.time)return;const t=new Date(e.date+'T'+e.time).getTime()-(+e.remind)*60000;if(n>=t&&n<t+6*3600000)fire(e)})}
+setInterval(check,20000);setTimeout(check,1500);
+
+/* ---------- NOTES ---------- */
+const TPL={lecture:'Topic:\n\nObjectives:\n- \n\nKey points:\n- \n\nExamples / demos:\n- \n\nAssignments / next meeting:\n- ',minutes:'Attendees:\n- \n\nAgenda:\n1. \n\nDiscussion:\n- \n\nDecisions:\n- \n\nAction items (who / what / when):\n- '};
+function notesHTML(){const l=APP.notes.filter(n=>(NF==='all'||n.type===NF)&&(!NQ||(n.title+n.body).toLowerCase().includes(NQ))).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<input class="mi" placeholder="🔍 Search notes" value="${q(NQ)}" oninput="NQ_(this.value)"><div class="chips">${[['all','All'],['lecture','Lecture notes'],['minutes','Minutes']].map(c=>`<div class="chip2${NF===c[0]?' on':''}" onclick="NF_('${c[0]}')">${c[1]}</div>`).join('')}</div>`
+ +(l.map(n=>`<div class="card mb-12" onclick="openNote('${n.id}')"><div class="card-body"><div class="flex" style="align-items:center;gap:8px"><b class="flex-1">${esc(n.title||'Untitled')}</b><span class="ntag n-${n.type}">${n.type}</span></div><div class="sm text-muted" style="font-size:12px;margin:2px 0 6px">${n.date} ${esc(cname(n.cid))}</div><div style="font-size:13px;white-space:pre-line;max-height:3.9em;overflow:hidden">${esc(n.body)}</div></div></div>`).join('')||'<div class="card"><div class="card-body text-muted text-center">No notes yet. Tap + to add lecture notes or meeting minutes.</div></div>')}
+window.NF_=f=>{NF=f;renderContent()};window.NQ_=v=>{NQ=v.toLowerCase();const c=$('content'),pos=c.querySelector('input').selectionStart;renderContent();const i=c.querySelector('input');i.focus();i.setSelectionRange(pos,pos)};
+window.openNote=id=>{const n=id?APP.notes.find(x=>x.id===id):{title:'',type:'lecture',date:ds(new Date()),cid:'',body:TPL.lecture};
+ showModal(id?'Edit note':'New note',`<div class="ml">Type</div><select class="mi" id="n-y" onchange="if(!${!!id}){document.getElementById('n-b').value=TPL_[this.value]}"><option value="lecture"${n.type==='lecture'?' selected':''}>Lecture notes</option><option value="minutes"${n.type==='minutes'?' selected':''}>Minutes of meeting</option></select><div class="ml">Title</div><input class="mi" id="n-t" value="${q(n.title)}" placeholder="e.g. PID tuning — Ziegler-Nichols"><div class="ml">Date</div><input class="mi" id="n-d" type="date" value="${n.date}"><div class="ml">Course</div><select class="mi" id="n-c">${copt(n.cid)}</select><div class="ml">Notes</div><textarea class="mi" id="n-b">${esc(n.body)}</textarea>${id?'<button class="btn btn-danger btn-sm" onclick="delNote(\''+id+'\')">Delete</button>':''}`,
+ ()=>{const o={type:V('n-y'),title:V('n-t').trim(),date:V('n-d'),cid:V('n-c'),body:V('n-b')};if(!o.title){toast('Add a title','error');return false}
+  if(id)Object.assign(n,o);else APP.notes.push({id:uid(),...o});saveState();renderContent();toast('Saved','success')})};
+window.TPL_=TPL;
+window.delNote=id=>{if(!confirm_dialog('Delete this note?'))return;APP.notes=APP.notes.filter(n=>n.id!==id);saveState();closeModal();renderContent()};
+renderContent();
+})();
+
+</script>
+</body>
+</html>
