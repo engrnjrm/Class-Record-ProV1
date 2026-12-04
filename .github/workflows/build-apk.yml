@@ -12,11 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Arrange files into folders
+        run: |
+          mkdir -p www native-android scripts resources
+          for f in index.html native-bridge.js; do [ -f "$f" ] && mv "$f" www/ || true; done
+          for f in MainActivity.java PrintPlugin.java; do [ -f "$f" ] && mv "$f" native-android/ || true; done
+          [ -f patch-android.sh ] && mv patch-android.sh scripts/ || true
+          for f in icon.png splash.png; do [ -f "$f" ] && mv "$f" resources/ || true; done
+          ls -R www native-android scripts resources
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
